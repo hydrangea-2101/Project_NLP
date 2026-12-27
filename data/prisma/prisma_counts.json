@@ -1,0 +1,34 @@
+{
+  "identification": {
+    "counts_by_source": {
+      "OpenAlex": 140,
+      "CrossRef": 120,
+      "arXiv": 104
+    },
+    "total_identified_databases": 364,
+    "duplicates_removed": 45
+  },
+  "screening": {
+    "records_screened": 319,
+    "records_excluded": 119,
+    "exclusion_breakdown": {
+      "EC2_low_topic_relevance": 86,
+      "EC2_off_domain": 20,
+      "EC3_missing_metadata_or_doi": 13
+    }
+  },
+  "eligibility": {
+    "reports_assessed": 200,
+    "reports_excluded": 182
+  },
+  "included": {
+    "studies_from_databases": 18,
+    "studies_from_other_methods": 10,
+    "total_included": 28,
+    "db_pillar_breakdown": {
+      "Hybrid Retrieval": 6,
+      "Graph-RAG": 6,
+      "Prerequisite-Aware Tutoring": 6
+    }
+  }
+}

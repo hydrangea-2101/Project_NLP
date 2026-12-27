@@ -1,0 +1,203 @@
+{
+  "total_entries": 28,
+  "valid_entries": 28,
+  "validity_rate": 100.0,
+  "results": [
+    {
+      "key": "rao2026benchmarking",
+      "doi": "10.1038/s41598-026-71757-y",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "umair2026behavioral",
+      "doi": "10.58445/rars.4229",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "dong2023build",
+      "doi": "10.48550/arXiv.2311.17696",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "liang2026kgraph",
+      "doi": "10.48550/arXiv.2605.09635",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "modran2025leveraging",
+      "doi": "10.3390/app152111443",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "ho2026edumsra",
+      "doi": "10.3390/app16094400",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "rugemalila2026curriculum",
+      "doi": "10.3390/technologies14020129",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "prezcebreros2026graphrag",
+      "doi": "10.3390/app162211202",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "ateya2026chsr",
+      "doi": "10.48550/arXiv.2609.02913",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "guan2026educhatqa",
+      "doi": "10.1007/s40747-026-02342-z",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "muthusami2026hybrid",
+      "doi": "10.62527/comien.3.1.56",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "knollmeyer2025document",
+      "doi": "10.3390/electronics14112102",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "xiong2025when",
+      "doi": "10.1109/mwc.2025.3600951",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "saleh2025subgraph",
+      "doi": "10.3390/make7030074",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "dwivedi2026knowledge",
+      "doi": "10.55041/ijsrem68952",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "tallam2026when",
+      "doi": "10.2139/ssrn.7685491",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "chinthareddy2026reliable",
+      "doi": "10.48550/arXiv.2601.08773",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "kota2025graph",
+      "doi": "10.51219/jaimld/sunil-karthik-kota/664",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "page2021prisma",
+      "doi": "10.1136/bmj.n71",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "robertson2009bm25",
+      "doi": "10.1561/1500000019",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "cormack2009rrf",
+      "doi": "10.1145/1571941.1572114",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "lewis2020rag",
+      "doi": "10.48550/arXiv.2005.11401",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "yu2021mooccubex",
+      "doi": "10.1145/3459637.3482010",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "es2024ragas",
+      "doi": "10.18653/v1/2024.eacl-demo.16",
+      "method": "CrossRef",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "edge2024graphrag",
+      "doi": "10.48550/arXiv.2404.16130",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "chen2024bgem3",
+      "doi": "10.48550/arXiv.2402.03216",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "wang2024multilinguale5",
+      "doi": "10.48550/arXiv.2402.05672",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    },
+    {
+      "key": "prereq2026reliable",
+      "doi": "10.48550/arXiv.2611.09345",
+      "method": "arXiv",
+      "status_code": 200,
+      "valid": true
+    }
+  ]
+}
