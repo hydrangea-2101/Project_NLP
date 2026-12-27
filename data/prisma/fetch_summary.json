@@ -1,0 +1,17 @@
+{
+  "fetched_at_utc": "2026-12-27T09:38:37.035667+00:00",
+  "year_range": [
+    2021,
+    2026
+  ],
+  "canonical_boolean_query": "(\"retrieval-augmented generation\" OR \"hybrid retrieval\" OR \"graph RAG\") AND (\"curriculum\" OR \"textbook\" OR \"math tutoring\" OR \"prerequisite graph\")",
+  "counts_by_source": {
+    "OpenAlex": 140,
+    "CrossRef": 120,
+    "arXiv": 104
+  },
+  "total_raw_records": 364,
+  "estimated_unique_titles": 320,
+  "records_with_doi": 362,
+  "unique_dois": 331
+}
