@@ -1,0 +1,220 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Cấu hình tiếng Việt chuẩn Overleaf (pdfLaTeX) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% --- Bố cục, toán học, bảng biểu và đồ họa ---
+\usepackage[top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
+
+\definecolor{husblue}{HTML}{1B365D}
+\definecolor{softbg}{HTML}{F4F7FA}
+
+\titleformat{\section}{\large\bfseries\color{husblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{husblue}}{\thesubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{Xử lý ngôn ngữ tự nhiên và ứng dụng — Học kỳ I, 2026}}
+\rhead{\small\textit{ĐT-08: Hybrid Graph-RAG Toán THCS}}
+\lfoot{\small ĐHKHTN -- ĐHQGHN}
+\rfoot{\small Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% --- TRANG TIÊU ĐỀ / HEADER BÁO CÁO ---
+\begin{center}
+  {\small\textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI --- TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}}\\[0.2em]
+  {\small Môn học: \textbf{Xử lý ngôn ngữ tự nhiên và ứng dụng} \quad|\quad Học kỳ I -- 2026}\\[0.8em]
+  \rule{\textwidth}{1.2pt}\\[0.7em]
+  {\LARGE\bfseries\color{husblue} BÁO CÁO TỔNG QUAN TÀI LIỆU HỆ THỐNG (PRISMA 2020)}\\[0.4em]
+  {\large\bfseries ĐT-08: Xây dựng Hệ thống Hybrid RAG Kết hợp Đồ thị Kiến thức\\Chương trình Toán THCS Hỗ trợ Giải thích và Sinh Gợi ý}\\[0.6em]
+  \rule{\textwidth}{1.2pt}\\[0.8em]
+  \begin{tabular}{rl}
+    \textbf{Sinh viên thực hiện:} & Đặng Quốc Tuấn --- MSV: \texttt{24001714} (Thực hiện cá nhân) \\
+    \textbf{Giảng viên / TA:} & Phạm Ngọc Hải \\
+    \textbf{Giai đoạn khảo sát:} & 2021 -- 2026 (cập nhật đến 12/2026) \\
+    \textbf{Tệp tham khảo xác thực:} & \texttt{ref.bib} (28/28 mục có DOI/arXiv hợp lệ 100\%) \\
+  \end{tabular}
+\end{center}
+
+\vspace{0.5em}
+\noindent\fcolorbox{husblue}{softbg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Tóm tắt (Abstract).}
+Báo cáo này thực hiện một tổng quan tài liệu hệ thống tuân thủ nghiêm ngặt quy trình \textbf{PRISMA 2020} kết hợp phân tích tường thuật (\textit{Narrative Review}) về ba trụ cột kỹ thuật phục vụ bài toán Gia sư AI môn Toán THCS: (1) Truy xuất lai (\textit{Hybrid Retrieval}: Sparse BM25 + Dense Embedding + Reciprocal Rank Fusion), (2) Truy xuất tăng cường bằng Đồ thị Kiến thức (\textit{Graph-RAG}), và (3) Dạy kèm có nhận thức về kiến thức tiên quyết (\textit{Prerequisite-Aware Tutoring}). Từ 364 bản ghi ban đầu thu thập tự động qua OpenAlex, CrossRef và arXiv giai đoạn 2021--2026 cùng 10 công trình nền tảng/benchmark bổ sung theo nhánh \textit{Other methods}, quy trình sàng lọc 4 bước đã tuyển chọn \textbf{28 tài liệu} với 100\% mã DOI/arXiv được kiểm chứng tự động. Kết quả tổng hợp chỉ ra một khoảng trống nghiên cứu rõ rệt: các hệ thống RAG văn bản thuần túy tuy cải thiện độ chính xác tra cứu định nghĩa bề mặt nhưng thường bỏ sót \textit{kiến thức nền tảng tiên quyết} khi học sinh THCS (Lớp 8--9, GDPT 2018) bị hổng kiến thức lớp dưới (Lớp 6--7). Từ đó, báo cáo xác lập cơ sở lý thuyết trực tiếp cho thiết kế công cụ \texttt{curriculum\_rag\_retriever} tích hợp vào nhánh \texttt{remediate\_step} và \texttt{attempt\_switch} trên đồ thị trạng thái \texttt{turn\_graph.py}.
+\end{minipage}%
+}
+
+% ==============================================================================
+\section{Đặt vấn đề, Khung PICOC và Câu hỏi Nghiên cứu}
+% ==============================================================================
+
+Sự phát triển mạnh mẽ của các Mô hình Ngôn ngữ Lớn (\textit{Large Language Models -- LLMs}) đã mở ra thế hệ hệ thống Gia sư AI (\textit{Intelligent Tutoring Systems}) có khả năng đối thoại tự nhiên và hướng dẫn giải toán từng bước. Tuy nhiên, khi triển khai trực tiếp vào chương trình Toán Trung học cơ sở (THCS -- Lớp 6 đến Lớp 9 theo chương trình GDPT 2018 tại Việt Nam), LLM thuần túy bộc lộ hai hạn chế lớn: (i) hiện tượng ảo giác công thức hoặc sử dụng kiến thức vượt cấp (ví dụ: dùng đạo hàm/kiến thức THPT cho bài toán Lớp 8--9), và (ii) thiếu cơ chế truy vết có hệ thống tới các lỗ hổng kiến thức nền tảng của học sinh ở lớp dưới.
+
+Kỹ thuật Tạo sinh Tăng cường Truy xuất (\textit{Retrieval-Augmented Generation -- RAG}) \cite{lewis2020rag} được xem là hướng tiếp cận chủ đạo để neo câu trả lời của LLM vào kho tri thức chuẩn chương trình. Để định hướng thiết kế công cụ \texttt{curriculum\_rag\_retriever} có cơ sở khoa học vững chắc, nghiên cứu thiết lập khung \textbf{PICOC} (Bảng~\ref{tab:picoc}) và ba câu hỏi nghiên cứu (\textbf{RQ1--RQ3}) sau:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Khung PICOC định hướng tổng quan tài liệu hệ thống cho đề tài ĐT-08.}
+  \label{tab:picoc}
+  \small
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X}
+    \toprule
+    Thành phần & Nội dung định nghĩa cho ĐT-08 \\
+    \midrule
+    Population (P) & Hệ thống Gia sư AI (\textit{LLM-based Math Tutors}) và hệ thống truy xuất tri thức giáo dục cho học sinh phổ thông / THCS. \\
+    Intervention (I) & Truy xuất lai (\textit{Hybrid Retrieval}: Sparse BM25 + Dense + RRF) kết hợp Đồ thị Kiến thức (\textit{Graph-RAG}) có cạnh tiên quyết (\texttt{PREREQUISITE\_OF}). \\
+    Comparison (C) & Truy xuất đơn lẻ: Sparse (BM25), Dense Retrieval thuần túy, hoặc Standard RAG không có đồ thị tiên quyết. \\
+    Outcomes (O) & Chỉ số truy xuất (\texttt{Recall@k}, \texttt{MRR}, \texttt{nDCG}), độ phủ kiến thức tiên quyết (\textit{Prerequisite Coverage}) và bộ chỉ số \textbf{RAGAS} (\textit{Context Precision, Context Recall, Faithfulness, Answer Relevancy}). \\
+    Context (C) & Chương trình Toán THCS Việt Nam (GDPT 2018), trọng tâm Lớp 8--9 kèm kiến thức nền tiên quyết từ Lớp 6--7 trong hai nhánh \texttt{remediate\_step} và \texttt{attempt\_switch}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{RQ1 (Hybrid Retrieval trong miền giáo dục):} Truy xuất lai kết hợp từ khóa (\textit{BM25}) và ngữ nghĩa (\textit{Dense Embedding + RRF}) khắc phục những hạn chế nào của truy xuất đơn lẻ khi đối mặt với ký hiệu toán học và thuật ngữ sách giáo khoa?
+  \item \textbf{RQ2 (Graph-RAG và Đồ thị Tiên quyết):} Đồ thị kiến thức và quan hệ tiên quyết được tích hợp vào RAG theo cơ chế nào để mở rộng ngữ cảnh đa bước (\textit{multi-hop}) vượt qua sự tương đồng bề mặt?
+  \item \textbf{RQ3 (Khoảng trống cho Gia sư AI Toán THCS Việt Nam):} Những lỗ hổng nào còn tồn tại trong các nghiên cứu RAG giáo dục hiện hành khi hỗ trợ học sinh THCS bị hổng kiến thức lớp dưới, và cách kế thừa chuẩn đồ thị như MOOCCubeX vào thiết kế \texttt{vn\_math\_kg.graphml} ra sao?
+\end{itemize}
+
+% ==============================================================================
+\section{Phương pháp Tổng quan Hệ thống theo PRISMA 2020}
+% ==============================================================================
+
+Quy trình tìm kiếm, sàng lọc và tổng hợp tài liệu tuân thủ chuẩn \textbf{PRISMA 2020} \cite{page2021prisma}. Nhằm loại bỏ hoàn toàn nguy cơ ảo giác trích dẫn (\textit{citation hallucination}), toàn bộ dữ liệu thư mục được thu thập bằng mã nguồn tái lập (\texttt{scripts/prisma\_fetch.py}) trực tiếp từ ba cổng học thuật mở có định danh DOI/arXiv chính thức, sau đó sàng lọc 4 bước (\texttt{scripts/prisma\_screen\_and\_bib.py}) và kiểm chứng trực tiếp 100\% mã DOI/URL qua CrossRef và arXiv API (\texttt{scripts/verify\_bib.py}).
+
+\subsection{Chuỗi truy vấn và Nguồn cơ sở dữ liệu}
+Chuỗi truy vấn chuẩn áp dụng cho giai đoạn \textbf{2021--2026}:
+\begin{quote}
+\small\ttfamily
+("retrieval-augmented generation" OR "hybrid retrieval" OR "graph RAG")\\
+AND ("curriculum" OR "textbook" OR "math tutoring" OR "prerequisite graph")
+\end{quote}
+
+Ba nguồn thu thập tự động bao phủ các hội nghị/tạp chí mục tiêu (ACM SIGIR, ACL Anthology, IEEE Xplore, Scopus và arXiv) gồm: \textbf{OpenAlex API} ($n = 140$), \textbf{CrossRef API} ($n = 120$), và \textbf{arXiv API} ($n = 104$), tổng cộng \textbf{364 bản ghi thô}. Song song đó, nhánh \textit{Other methods} (Snowballing có chủ đích) bổ sung \textbf{10 công trình nền tảng và bộ chuẩn đánh giá} bắt buộc cho thiết kế hệ thống và đối chiếu thuật toán: PRISMA 2020 \cite{page2021prisma}, BM25 \cite{robertson2009bm25}, RRF \cite{cormack2009rrf}, RAG \cite{lewis2020rag}, MOOCCubeX \cite{yu2021mooccubex}, RAGAS \cite{es2024ragas}, GraphRAG \cite{edge2024graphrag}, BGE-M3 \cite{chen2024bgem3}, Multilingual-E5 \cite{wang2024multilinguale5}, và nghiên cứu đề xuất lộ trình tiên quyết gần đây \cite{prereq2026reliable}.
+
+\subsection{Tiêu chí chọn lọc (IC) và loại trừ (EC)}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Tiêu chí chọn (IC1--IC4):} (IC1) Xuất bản trong giai đoạn 2021--2026 đối với nhánh CSDL; (IC2) Trực tiếp giải quyết ít nhất một trong ba trụ cột của ĐT-08; (IC3) Có mã DOI hoặc định danh arXiv hợp lệ kiểm chứng được tự động; (IC4) Đầy đủ tiêu đề, tác giả, năm và tóm tắt.
+  \item \textbf{Tiêu chí loại (EC1--EC4):} (EC1) Trùng lặp DOI hoặc tiêu đề giữa các nguồn ($n = 45$); (EC2) Thuộc miền không liên quan như y sinh, pháp lý, tài chính ($n = 20$) hoặc độ khớp chủ đề thấp ($n = 86$); (EC3) Thiếu DOI, tác giả hoặc tóm tắt đầy đủ ($n = 13$ ở bước Screening); (EC4) Trùng hướng hoặc độ chuyên biệt thấp hơn ở bước đánh giá Eligibility ($n = 182$).
+\end{itemize}
+
+\subsection{Lưu đồ Sàng lọc PRISMA 2020 (4 bước)}
+Hình~\ref{fig:prisma_flow} minh họa đầy đủ số liệu thực tế qua 4 bước sàng lọc. Kết quả cuối cùng thu được \textbf{28 tài liệu} (18 nghiên cứu tuyển chọn cân bằng theo 3 trụ cột từ CSDL + 10 công trình nền tảng/benchmark), đạt tỷ lệ kiểm chứng DOI/arXiv hợp lệ \textbf{28/28 (100\%)}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/prisma_2020_flow.pdf}
+  \caption{Lưu đồ sàng lọc tài liệu hệ thống PRISMA 2020 (4 bước) cho đề tài ĐT-08.}
+  \label{fig:prisma_flow}
+\end{figure}
+
+% ==============================================================================
+\section{Bảng So sánh các Nghiên cứu Tiêu biểu}
+% ==============================================================================
+
+Bảng~\ref{tab:comparison} tổng hợp và đối chiếu các công trình tiêu biểu nhất trong 28 tài liệu được chọn theo ba trụ cột nghiên cứu của ĐT-08, làm rõ phương pháp truy xuất, cách khai thác đồ thị tri thức và hạn chế còn bỏ ngỏ.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đối chiếu các nghiên cứu tiêu biểu thuộc 3 trụ cột của đề tài ĐT-08 (2021--2026).}
+  \label{tab:comparison}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.2cm} X}
+    \toprule
+    \textbf{Nghiên cứu} & \textbf{Trụ cột} & \textbf{Kỹ thuật lõi} & \textbf{Miền / Dữ liệu} & \textbf{Hạn chế so với bài toán ĐT-08} \\
+    \midrule
+    Rao et al. (2026) \cite{rao2026benchmarking} & Hybrid Retrieval & Đối chiếu Sparse, Dense, Hybrid cho SGK STEM & NCERT-RAG-Eval (SGK Ấn Độ) & Tập trung truy xuất đoạn văn bản phẳng, chưa tích hợp cạnh tiên quyết liên lớp. \\
+    Ateya et al. (2026) \cite{ateya2026chsr} & Hybrid Retrieval & Curriculum-gated Hybrid Retrieval + RRF & Educational RAG Benchmark & Chống rò rỉ đáp án tốt nhưng chưa mở rộng đồ thị tiên quyết 1--2 bước khi học sinh hổng nền. \\
+    Guan et al. (2026) \cite{guan2026educhatqa} & Hybrid Retrieval & Curriculum-aware Hybrid Retrieval + Teacher Prompting & Textbook QA (tiếng Anh/Trung) & Chưa có cấu trúc thẻ tri thức nguyên tử và kiểm chứng cho Toán THCS tiếng Việt. \\
+    Rugemalila et al. (2026) \cite{rugemalila2026curriculum} & Hybrid Retrieval & Curriculum-Aware RAG song ngữ tài nguyên thấp & Trường THCS Swahili--Anh & Giải quyết tốt bài toán song ngữ nhưng thiếu biểu diễn cấu trúc phụ thuộc giữa các khái niệm toán. \\
+    Tallam (2026) \cite{tallam2026when}; Muthusami (2026) \cite{muthusami2026hybrid} & Hybrid Retrieval & Khảo sát \& thực nghiệm Sparse--Dense Fusion (BM25/SPLADE + DPR) & Đa miền & Khẳng định lợi thế của RRF/Fusion nhưng mang tính tổng quát, chưa đặc thù cho sư phạm toán. \\
+    \midrule
+    Edge et al. (2024) \cite{edge2024graphrag} & Graph-RAG & Microsoft GraphRAG (đồ thị thực thể + tóm tắt cộng đồng) & Truy vấn tổng hợp toàn cục & Chi phí xây dựng đồ thị lớn, thiết kế cho câu hỏi tóm tắt toàn cục hơn là truy vết tiên quyết sư phạm. \\
+    Saleh et al. (2025) \cite{saleh2025subgraph}; Dwivedi (2026) \cite{dwivedi2026knowledge} & Graph-RAG & SubGraph RAG \& Multi-hop KG-RAG & QA đa bước tổng quát & Chứng minh hiệu quả duyệt đồ thị con đa bước nhưng chưa gắn ràng buộc chương trình học theo khối lớp. \\
+    Knollmeyer (2025) \cite{knollmeyer2025document}; Chinthareddy (2026) \cite{chinthareddy2026reliable} & Graph-RAG & Document GraphRAG; So sánh đồ thị cấu trúc vs. LLM-KG & Công nghiệp \& Mã nguồn & Gợi ý quan trọng: đồ thị có cấu trúc tường minh đáng tin cậy hơn KG trích xuất tự do bằng LLM. \\
+    \midrule
+    Dong et al. (2023) \cite{dong2023build} & Prerequisite Tutoring & KG-RAG cho Gia sư AI thích ứng theo môn học & Khóa học đại học & Mô tả kiến trúc tổng quát, chưa chuẩn hóa Pydantic Tool Contract cho vòng lặp đa tác nhân. \\
+    Liang et al. (2026) \cite{liang2026kgraph} & Prerequisite Tutoring & K12-KGraph: Đồ thị tri thức căn chỉnh chương trình K-12 & Chương trình K-12 (không phải VN) & Đồ thị lớn nhưng khác cấu trúc phân môn GDPT 2018 Việt Nam. \\
+    P\'erez-Cebreros et al. (2026) \cite{prezcebreros2026graphrag} & Prerequisite Tutoring & GraphRAG dùng Prerequisite KG để sinh bài đánh giá Toán & Toán học phổ thông & Tập trung sinh đề đánh giá, chưa tối ưu cho nhánh \texttt{remediate\_step} trực tuyến. \\
+    Umair et al. (2026) \cite{umair2026behavioral}; Ho et al. (2026) \cite{ho2026edumsra} & Prerequisite Tutoring & Multi-Agent Math Tutor với RAG \& MCP/ACP & Hội thoại gia sư--học sinh & Cho thấy xu hướng đóng gói RAG thành công cụ chuẩn hóa, tạo tiền đề cho \texttt{turn\_graph.py}. \\
+    Yu et al. (2021) \cite{yu2021mooccubex}; Prereq (2026) \cite{prereq2026reliable} & Prerequisite Tutoring & MOOCCubeX \& Lộ trình học nhận thức tiên quyết & MOOC / Giáo dục đại học & Cung cấp chuẩn đối chiếu đồ thị DAG tiên quyết nhưng cần điều chỉnh sang Toán THCS Việt Nam. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Phân tích Tường thuật (Narrative Review)}
+% ==============================================================================
+
+\subsection{Trụ cột 1: Từ Truy xuất Đơn lẻ đến Hybrid Retrieval (Trả lời RQ1)}
+Trong bài toán truy xuất tri thức giáo dục, hai phương pháp kinh điển đều tồn tại điểm mù đối xứng. Truy xuất từ khóa thưa như \textbf{BM25} \cite{robertson2009bm25} rất mạnh khi học sinh hoặc hệ thống nhắc chính xác tên định lý (ví dụ: \textit{``định lý Vi-ét''}, \textit{``hằng đẳng thức $(a+b)^2$''}, \textit{``điều kiện xác định mẫu thức''}), nhưng nhanh chóng thất bại khi học sinh diễn đạt bằng ngôn ngữ đời thường không chuẩn xác (ví dụ: \textit{``em không biết chuyển vế đổi dấu chỗ phân số này''}). Ngược lại, truy xuất ngữ nghĩa dày (\textit{Dense Retrieval}) sử dụng các mô hình nhúng đa ngữ hiện đại như \textbf{BGE-M3} \cite{chen2024bgem3} hay \textbf{Multilingual-E5} \cite{wang2024multilinguale5} nắm bắt tốt ý định ngữ nghĩa của câu hỏi tiếng Việt nhưng lại dễ nhầm lẫn giữa các công thức có vỏ ngôn ngữ tương tự nhưng khác bản chất ký hiệu (ví dụ: nhầm giữa hằng đẳng thức bình phương của một tổng với hiệu hai bình phương).
+
+Các nghiên cứu thực nghiệm giai đoạn 2025--2026 \cite{rao2026benchmarking, ateya2026chsr, guan2026educhatqa, muthusami2026hybrid, tallam2026when} đều thống nhất rằng \textbf{Hybrid Retrieval} kết hợp BM25 và Dense thông qua \textbf{Reciprocal Rank Fusion (RRF)} \cite{cormack2009rrf}:
+\[
+  \mathrm{RRF}(d) = \sum_{r \in \{\text{BM25},\,\text{Dense}\}} \frac{1}{k + \mathrm{rank}_r(d)}, \qquad (k = 60)
+\]
+mang lại sự ổn định vượt trội, không phụ thuộc vào việc chuẩn hóa thang điểm khác biệt giữa BM25 và độ tương đồng cosine, đồng thời giảm thiểu mạnh tỷ lệ bỏ sót tài liệu có chứa ký hiệu toán học đặc thù.
+
+\subsection{Trụ cột 2: Graph-RAG và Vai trò của Cấu trúc Đồ thị Tường minh (Trả lời RQ2)}
+Từ cột mốc Microsoft GraphRAG \cite{edge2024graphrag}, hướng nghiên cứu kết hợp Đồ thị Kiến thức vào RAG bùng nổ mạnh mẽ trong giai đoạn 2024--2026 \cite{kota2025graph, xiong2025when, knollmeyer2025document, saleh2025subgraph, dwivedi2026knowledge}. Điểm mấu chốt của Graph-RAG là khả năng thực hiện truy xuất đa bước (\textit{multi-hop retrieval}): thay vì chỉ trả về top-$k$ đoạn văn độc lập có điểm tương đồng cao nhất với câu truy vấn, hệ thống ánh xạ truy vấn vào các nút thực thể/khái niệm cốt lõi rồi duyệt đồ thị con (\textit{subgraph traversal}) để kéo thêm ngữ cảnh liên kết.
+
+Một phát hiện đặc biệt quan trọng từ Chinthareddy et al. (2026) \cite{chinthareddy2026reliable} là các đồ thị có cấu trúc tường minh, có kiểm chứng (như đồ thị chương trình học chuẩn hóa) đạt độ tin cậy cao hơn đáng kể so với đồ thị thực thể trích xuất tự do không ràng buộc bởi LLM. Đối với giáo dục, cấu trúc tường minh đó chính là \textbf{Đồ thị Tiên quyết (Prerequisite Knowledge Graph)} dạng đồ thị có hướng không chu trình (DAG), được minh chứng qua các kho chuẩn như \textbf{MOOCCubeX} \cite{yu2021mooccubex}, \textbf{K12-KGraph} \cite{liang2026kgraph} và các hệ thống GraphRAG toán học gần đây \cite{dong2023build, prezcebreros2026graphrag}.
+
+\subsection{Trụ cột 3: Tại sao Truy xuất Văn bản Thuần túy Bỏ sót Kiến thức Tiên quyết ở Toán THCS? (Trả lời RQ3)}
+Đây là nút thắt cốt lõi giải thích động lực của đề tài ĐT-08. Trong chương trình Toán THCS Việt Nam (GDPT 2018), tri thức có tính \textbf{tích lũy phân tầng rất chặt} từ Lớp 6 đến Lớp 9. Xét một tình huống thực tế điển hình khi học sinh Lớp 8--9 tương tác với Gia sư AI:
+
+\begin{quote}
+\textit{Học sinh Lớp 9 đang giải phương trình chứa ẩn ở mẫu hoặc rút gọn biểu thức chứa căn bậc hai, ví dụ:}
+\[
+  \frac{2}{x-1} - \frac{1}{x+1} = \frac{4}{x^2 - 1}
+\]
+\textit{Học sinh hỏi: ``Em không hiểu sao bước tiếp theo lại ra $2(x+1) - (x-1) = 4$ ạ?''}
+\end{quote}
+
+Khi xử lý câu truy vấn trên, một hệ thống \textbf{RAG văn bản thuần túy} (dù là BM25 hay Dense Embedding) sẽ so khớp trực tiếp với văn bản của câu hỏi và trả về các đoạn sách giáo khoa Lớp 8--9 về \textit{``Phương trình chứa ẩn ở mẫu''} (nêu các bước chung: tìm ĐKXĐ, quy đồng khử mẫu, giải phương trình, đối chiếu điều kiện). Hệ thống này \textbf{hoàn toàn bỏ sót ít nhất ba kiến thức nền tảng tiên quyết ở Lớp 6--8} mà học sinh thực chất đang bị hổng:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Hằng đẳng thức hiệu hai bình phương (Lớp 8):} $x^2 - 1 = (x-1)(x+1)$ để nhận ra mẫu thức chung;
+  \item \textbf{Quy tắc quy đồng mẫu nhiều phân thức / phân số (Lớp 6--8):} nhân cả tử và mẫu với nhân tử phụ tương ứng;
+  \item \textbf{Quy tắc dấu ngoặc khi trừ đa thức (Lớp 6--7):} $-(x - 1) = -x + 1$ (nguồn gốc phổ biến nhất của lỗi sai dấu).
+\end{enumerate}
+
+Nguyên nhân gốc rễ là \textbf{khoảng cách từ vựng và ngữ nghĩa liên tầng (\textit{cross-grade semantic gap})}: câu hỏi của học sinh không hề nhắc đến tên các khái niệm lớp dưới (như ``hiệu hai bình phương'' hay ``quy tắc dấu ngoặc''), nên cả BM25 lẫn Dense Embedding đều gán điểm tương đồng thấp cho các thẻ tri thức lớp 6--7. Ngược lại, khi tích hợp đồ thị tiên quyết \texttt{vn\_math\_kg.graphml} với cạnh có hướng \texttt{PREREQUISITE\_OF}, ngay khi Hybrid Retrieval định vị đúng nút mục tiêu (\texttt{algebra.rational\_equation}), thuật toán duyệt ngược đồ thị 1--2 bước sẽ tự động truy xuất kèm danh sách \texttt{prerequisite\_concepts} chính xác theo logic sư phạm.
+
+Ngoài ra, các nghiên cứu mới về hệ thống Gia sư AI đa tác nhân \cite{umair2026behavioral, modran2025leveraging, ho2026edumsra} và đánh giá tự động bằng khung \textbf{RAGAS} \cite{es2024ragas} cho thấy xu hướng đóng gói bộ truy xuất thành một công cụ chuẩn hóa (\textit{Plug-and-Play Tool}) có giao diện dữ liệu chặt chẽ, giúp Agent điều phối gọi đúng ngữ cảnh cho từng trạng thái sư phạm (ví dụ: nhánh \texttt{remediate\_step} cần bật truy xuất tiên quyết để vá lỗ hổng, còn nhánh \texttt{concept\_lookup} chỉ cần tra cứu khái niệm trực tiếp).
+
+% ==============================================================================
+\section{Khoảng trống Nghiên cứu và Định hướng Thiết kế Công cụ ĐT-08}
+% ==============================================================================
+
+Từ tổng hợp 28 tài liệu theo PRISMA 2020, ba khoảng trống nghiên cứu cụ thể được xác định và giải quyết trực tiếp trong đề tài ĐT-08:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Thiếu kho thẻ tri thức và đồ thị tiên quyết chuẩn hóa cho Toán THCS Việt Nam (GDPT 2018):} Các bộ dữ liệu mở như MOOCCubeX \cite{yu2021mooccubex} hay K12-KGraph \cite{liang2026kgraph} không phản ánh phân bố chương trình Lớp 6--9 Việt Nam. Đề tài xây dựng bộ \textit{Thẻ Tri thức Nguyên tử} (\texttt{knowledge\_cards.json}) tuân thủ Điều khoản I \& II của Hiến pháp Hệ thống (trọng tâm Lớp 8--9 + nút nền tảng Lớp 6--7) và đồ thị DAG \texttt{vn\_math\_kg.graphml} (NetworkX) đã kiểm chứng không chu trình.
+  \item \textbf{Cần kết hợp Hybrid Retrieval với mở rộng đồ thị tiên quyết có kiểm soát:} Đề tài cài đặt lõi \texttt{retriever\_api.py} kết hợp BM25 + Dense Embedding đa ngữ cục bộ + RRF cùng cơ chế mở rộng đồ thị tiên quyết 1--2 bước theo cạnh \texttt{PREREQUISITE\_OF}.
+  \item \textbf{Chuẩn hóa công cụ Plug-and-Play và đánh giá định lượng theo RAGAS:} Đóng gói toàn bộ pipeline thành công cụ \texttt{curriculum\_rag\_retriever} đúng chuẩn Pydantic Input/Output Contract tích hợp trực tiếp vào nhánh \texttt{remediate\_step} và \texttt{attempt\_switch} trên \texttt{turn\_graph.py}, đồng thời thực nghiệm đối sánh ba kiến trúc \textbf{Sparse (BM25) vs. Dense vs. Hybrid Graph-RAG} trên 150 câu truy vấn kiểm thử theo khung RAGAS \cite{es2024ragas}.
+\end{enumerate}
+
+% ==============================================================================
+\bibliographystyle{plainnat}
+\bibliography{ref}
+
+\end{document}
