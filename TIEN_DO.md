@@ -7,13 +7,13 @@ Tệp này ghi lại chi tiết những gì đã hoàn thành, các quyết đ�
 ## Trạng Thái Tổng Quan Hiện Tại
 
 - **Cập nhật lần cuối:** `27/12/2026`
-- **Chặng hiện tại:** Đã hoàn thành 100% Chặng 0 (Khởi tạo dự án & môi trường) — Sẵn sàng bước sang **Chặng 1 (PRISMA 2020 & `ref.bib`)**
+- **Chặng hiện tại:** Đã hoàn thành 100% **Chặng 0** và **Chặng 1** (vượt tiến độ 3 ngày!) — Sẵn sàng bước sang **Chặng 2 (`knowledge_cards.json` & `vn_math_kg.graphml`)**
 - **Thời gian còn lại đến hạn nộp (`23:59 - 14/01/2027`):** 18 ngày
 - **Tiến độ 5 sản phẩm bàn giao:**
-  - `Literature_Review_DT-08_24001714.pdf`: Chưa bắt đầu (0%)
-  - `ref.bib`: Chưa bắt đầu (0%)
-  - `Technical_Report_DT-08_24001714.pdf`: Chưa bắt đầu (0%)
-  - `code_DT-08_24001714.zip`: Chưa bắt đầu (0%)
+  - `Literature_Review_DT-08_24001714.pdf`: **Hoàn thành 100%** (đã biên dịch không lỗi trên Overleaf, đủ 28/28 trích dẫn)
+  - `ref.bib`: **Hoàn thành 100%** (28/28 DOI/arXiv kiểm chứng sống 100% qua CrossRef/arXiv)
+  - `Technical_Report_DT-08_24001714.pdf`: Chưa bắt đầu (0% — Chương 2 đã có sẵn nội dung từ Chặng 1)
+  - `code_DT-08_24001714.zip`: Đang triển khai (25% — đã có bộ script PRISMA tái lập)
   - `Slides_DT-08_24001714.pdf`: Chưa bắt đầu (0%)
 
 ---
@@ -52,7 +52,29 @@ Tệp này ghi lại chi tiết những gì đã hoàn thành, các quyết đ�
 - **Model Gemini mặc định:** `gemini-2.5-flash` đã ngừng cấp cho người dùng mới (404 NOT_FOUND); đã chuyển sang `gemini-3.5-flash-lite` trong `.env` và `.env.example`, hoạt động ổn định và trả về công thức LaTeX tiếng Việt chuẩn.
 
 #### 3. Việc cần làm tiếp theo ngay phiên tới
-1. Bắt đầu **Chặng 1 (28/12 – 30/12/2026)**: Chạy script tìm kiếm & sàng lọc bài báo thật theo quy trình **PRISMA 2020** cho ĐT-08, xuất `deliverables/ref.bib` với **100% DOI/arXiv đã xác thực tự động**, và viết báo cáo `Literature_Review_DT-08_24001714` bằng LaTeX.
+1. Bắt đầu **Chặng 2 (Dữ liệu Thẻ Tri thức & Đồ thị Kiến thức Tiên quyết)**:
+   - Chốt Pydantic Schema (`src/schemas.py`) cho `knowledge_cards.json` và `curriculum_rag_retriever`.
+   - Viết & chạy pipeline sinh `data/knowledge_cards.json` (Toán Lớp 8–9 + nút nền tảng tiên quyết Lớp 6–7 theo Hiến pháp Điều khoản I & II qua `gemini-3.5-flash-lite`).
+   - Dựng & kiểm chứng đồ thị DAG `data/vn_math_kg.graphml` (NetworkX, cạnh `PREREQUISITE_OF`, không chu trình).
+
+---
+
+### Phiên 2 — 27/12/2026: Hoàn thiện toàn bộ Chặng 1 (PRISMA 2020, `ref.bib` 100% DOI & Báo cáo Tổng quan LaTeX)
+
+#### 1. Những việc đã hoàn thành
+- Khởi tạo kho Git và đẩy Chặng 0 lên `https://github.com/hydrangea-2101/Project_NLP` (commit `1551540`).
+- **Commit 1 (`3b7574a`):** Viết `data/prisma/protocol.md` (PICOC, RQ1–RQ3, IC1–IC4, EC1–EC4) và chạy `scripts/prisma_fetch.py` thu thập 364 bản ghi thật (OpenAlex: 140, CrossRef: 120, arXiv: 104).
+- **Commit 2 (`543cd65`):** Chạy `scripts/prisma_screen_and_bib.py` sàng lọc 4 bước PRISMA 2020 (`364 → 319 → 200 → 18 bài CSDL cân bằng 6+6+6 + 10 bài nền tảng = 28 bài`), xuất `deliverables/ref.bib` và xác thực **28/28 (100%)** DOI/arXiv hợp lệ bằng `scripts/verify_bib.py`.
+- **Commit 3 (`dd077a8`):** Vẽ lưu đồ PRISMA 2020 chuẩn từ số liệu thật (`scripts/plot_prisma.py`) và hoàn thiện `deliverables/literature_review_tex/main.tex` (khớp 28/28 trích dẫn với `ref.bib`).
+- Người dùng đã tải gói `deliverables/literature_review_overleaf.zip` lên Overleaf biên dịch kiểm duyệt thành công: **0 lỗi, hiển thị đẹp, đủ 28 mục tài liệu tham khảo**.
+
+#### 2. Những điều đã học & kinh nghiệm rút ra
+- **Kiểm tra tiêu đề thật khi snowballing:** Một mã arXiv nhớ tay ban đầu (`1504.07257`) hóa ra thuộc bài toán đại số không liên quan; nhờ đối chiếu tiêu đề thật trực tiếp từ API đã phát hiện ngay và thay bằng bài đúng chuẩn về Prerequisite-Aware Learning Path (`arXiv:2611.09345`).
+- **Chuẩn hóa hoa/thường `arXiv` DOI:** OpenAlex trả về `10.48550/arxiv.*` (chữ thường), cần chuẩn hóa regex không phân biệt hoa/thường khi parse và xuất `10.48550/arXiv.*` trong BibTeX.
+- **Kỹ thuật LaTeX tiếng Việt trên Overleaf:** Bộ `inputenc[utf8]` + `fontenc[T5]` + `babel[vietnamese]` biên dịch mượt ngay bằng `pdfLaTeX` mặc định của Overleaf (nhớ escape ký tự `\&` trong các ô bảng `tabularx`).
+
+#### 3. Việc cần làm tiếp theo
+- Bắt đầu **Chặng 2**: Xây dựng `src/schemas.py`, `data/knowledge_cards.json` và đồ thị tiên quyết DAG `data/vn_math_kg.graphml`.
 
 ---
 

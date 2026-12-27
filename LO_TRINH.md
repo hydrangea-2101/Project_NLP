@@ -24,22 +24,22 @@
 
 ---
 
-## Chặng 1: Tổng Quan Tài Liệu PRISMA 2020 & Chuẩn Hóa `ref.bib` (28/12 – 30/12/2026)
+## Chặng 1: Tổng Quan Tài Liệu PRISMA 2020 & Chuẩn Hóa `ref.bib` (28/12 – 30/12/2026) — ✅ HOÀN THÀNH (27/12/2026)
 
-- [ ] **Bước 1.1 — Thiết kế khung PRISMA 2020:**
-  - Xây dựng câu hỏi nghiên cứu `RQ1–RQ3` theo khung **PICOC** về: *Hybrid Retrieval (Sparse + Dense)*, *Knowledge Graph-Augmented RAG*, và *Prerequisite-Aware Tutoring* giai đoạn **2021–2026**.
+- [x] **Bước 1.1 — Thiết kế khung PRISMA 2020:**
+  - Xây dựng câu hỏi nghiên cứu `RQ1–RQ3` theo khung **PICOC** về: *Hybrid Retrieval (Sparse + Dense)*, *Knowledge Graph-Augmented RAG*, và *Prerequisite-Aware Tutoring* giai đoạn **2021–2026** (`data/prisma/protocol.md`).
   - Chuẩn hóa chuỗi truy vấn: `("retrieval-augmented generation" OR "hybrid retrieval" OR "graph RAG") AND ("curriculum" OR "textbook" OR "math tutoring" OR "prerequisite graph")`.
-  - Xác định rõ tiêu chí chọn (Inclusion) và tiêu chí loại (Exclusion).
-- [ ] **Bước 1.2 — Thu thập & sàng lọc tài liệu thật (Chống ảo giác trích dẫn):**
-  - Viết script truy vấn API học thuật uy tín (OpenAlex, Semantic Scholar, CrossRef, arXiv) phủ các nguồn mục tiêu (ACM SIGIR, ACL Anthology, IEEE Xplore, Scopus/arXiv).
-  - Thực hiện quy trình sàng lọc 4 bước PRISMA 2020 (Identification → Screening → Eligibility → Included) và lưu toàn bộ log số liệu để vẽ lưu đồ chính xác.
-- [ ] **Bước 1.3 — Xuất & kiểm chứng `ref.bib`:**
-  - Xuất `ref.bib` chuẩn BibTeX cho toàn bộ bài báo được chọn (bao gồm cả nguồn benchmark như Junyi Academy, MOOCCubeX, RAGAS, RRF, BM25, BGE-M3/E5...).
-  - Chạy script tự động kiểm tra HTTP/DOI resolver (CrossRef / arXiv) xác nhận **100% mục trích dẫn hợp lệ**.
-- [ ] **Bước 1.4 — Soạn Báo cáo Tổng quan (`Literature_Review_DT-08_24001714`):**
-  - Hoàn thiện bảng so sánh các nghiên cứu tiêu biểu.
-  - Viết phần phân tích tường thuật (*Narrative Review*) làm rõ lý do truy xuất văn bản thuần túy bỏ sót kiến thức nền tảng tiên quyết (*prerequisite knowledge*) khi học sinh THCS hổng kiến thức lớp dưới.
-  - Xuất gói LaTeX biên dịch thành `Literature_Review_DT-08_24001714.pdf` trên Overleaf.
+  - Xác định rõ tiêu chí chọn (`IC1–IC4`) và tiêu chí loại (`EC1–EC4`).
+- [x] **Bước 1.2 — Thu thập & sàng lọc tài liệu thật (Chống ảo giác trích dẫn):**
+  - Chạy `scripts/prisma_fetch.py` truy vấn tự động OpenAlex (140), CrossRef (120), arXiv (104) → 364 bản ghi thô.
+  - Chạy `scripts/prisma_screen_and_bib.py` sàng lọc 4 bước PRISMA 2020 (`364 → 319 duy nhất → 200 Eligibility → 18 bài CSDL cân bằng 6+6+6 theo 3 trụ cột + 10 bài nền tảng/benchmark = 28 bài`), lưu log `data/prisma/screening_log.csv` và `data/prisma/prisma_counts.json`.
+- [x] **Bước 1.3 — Xuất & kiểm chứng `ref.bib`:**
+  - Xuất `deliverables/ref.bib` gồm 28 mục chuẩn BibTeX.
+  - Chạy `scripts/verify_bib.py` đối chiếu trực tiếp CrossRef / arXiv API: **28/28 (100%) DOI/arXiv hợp lệ**.
+- [x] **Bước 1.4 — Soạn Báo cáo Tổng quan (`Literature_Review_DT-08_24001714`):**
+  - Vẽ lưu đồ PRISMA 2020 4 bước bằng `scripts/plot_prisma.py` từ số liệu thật.
+  - Hoàn thiện `deliverables/literature_review_tex/main.tex` (PICOC, lưu đồ PRISMA, bảng đối chiếu 3 trụ cột, Narrative Review về khoảng cách kiến thức tiên quyết lớp 6–7 trong Toán THCS).
+  - Đã biên dịch kiểm duyệt trên Overleaf: **không có lỗi, đủ 28 mục tài liệu tham khảo**.
 
 ---
 
