@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import csv
+import html
 import json
 import re
 import time
@@ -142,7 +143,17 @@ def clean_ws(text: str | None) -> str:
 
 
 def escape_bibtex(text: str) -> str:
-    text = clean_ws(text)
+    # Giải mã toàn bộ HTML entities (&amp;, &quot;, &#...;) trước khi escape LaTeX
+    text = html.unescape(clean_ws(text))
+    # Chuẩn hóa một số ký tự Unicode dễ gây cảnh báo với pdfLaTeX (T5)
+    unicode_map = {
+        "\u2010": "-",
+        "\u2013": "--",
+        "\u2014": "---",
+        "\u00ae": r"\textregistered{}",
+    }
+    for k, v in unicode_map.items():
+        text = text.replace(k, v)
     replacements = {
         "&": r"\&",
         "%": r"\%",
@@ -154,6 +165,41 @@ def escape_bibtex(text: str) -> str:
     for k, v in replacements.items():
         text = text.replace(k, v)
     return text
+
+
+VENUE_CORRECTIONS = {
+    "INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT": (
+        "International Journal of Scientific Research in Engineering and Management"
+    ),
+    "Elsevier BV": "SSRN Electronic Journal",
+}
+
+
+def resolve_clean_venue(client: httpx.Client, paper: dict[str, Any]) -> tuple[str, str]:
+    """Chuẩn hóa tên tạp chí/nhà xuất bản; không bao giờ dùng tên chỉ mục như 'OpenAlex'."""
+    venue = html.unescape(clean_ws(paper.get("venue")))
+    doi = paper.get("doi", "").strip()
+
+    if venue in VENUE_CORRECTIONS:
+        venue = VENUE_CORRECTIONS[venue]
+
+    # Nếu venue bị rỗng hoặc là tên chỉ mục (OpenAlex / CrossRef), truy vấn CrossRef theo DOI
+    if (not venue or venue.lower() in {"openalex", "crossref"}) and doi and not doi.lower().startswith("10.48550/arxiv."):
+        try:
+            resp = client.get(f"https://api.crossref.org/works/{doi}", timeout=20.0)
+            if resp.status_code == 200:
+                msg = resp.json().get("message", {})
+                containers = msg.get("container-title") or []
+                publisher = clean_ws(msg.get("publisher"))
+                pub_type = msg.get("type", "")
+                if containers:
+                    return html.unescape(clean_ws(containers[0])), pub_type
+                if publisher:
+                    return html.unescape(publisher), pub_type
+        except Exception:
+            pass
+
+    return venue or "Preprint", ""
 
 
 def make_bib_key(authors: list[str], year: int, title: str, used_keys: set[str]) -> str:
@@ -285,24 +331,41 @@ def to_bibtex_entry(paper: dict[str, Any]) -> str:
     key = paper["bib_key"]
     authors_str = " and ".join(escape_bibtex(a) for a in paper["authors"])
     title_str = escape_bibtex(paper["title"])
-    venue_str = escape_bibtex(paper.get("venue") or "Preprint")
+    venue_raw = html.unescape(clean_ws(paper.get("venue") or "Preprint"))
+    venue_raw = VENUE_CORRECTIONS.get(venue_raw, venue_raw)
+    venue_str = escape_bibtex(venue_raw)
     year = paper["year"]
     doi = paper.get("doi", "").strip()
+    arxiv_id = paper.get("arxiv_id", "").strip()
     if doi.lower().startswith("10.48550/arxiv."):
-        doi = "10.48550/arXiv." + re.sub(r"^10\.48550/arxiv\.", "", doi, flags=re.IGNORECASE)
+        arxiv_id = arxiv_id or re.sub(r"^10\.48550/arxiv\.", "", doi, flags=re.IGNORECASE)
+        doi = f"10.48550/arXiv.{arxiv_id}"
     url = paper.get("url", "").strip() or (f"https://doi.org/{doi}" if doi else "")
 
-    is_arxiv = venue_str.lower() == "arxiv" or bool(paper.get("arxiv_id"))
-    entry_type = "misc" if is_arxiv else "article"
+    is_arxiv = venue_raw.lower() == "arxiv" or bool(arxiv_id)
+    is_posted = paper.get("crossref_type") == "posted-content"
+    is_proceedings = venue_raw.lower().startswith("proceedings of")
+
+    if is_arxiv or is_posted:
+        entry_type = "misc"
+    elif is_proceedings:
+        entry_type = "inproceedings"
+    else:
+        entry_type = "article"
 
     lines = [f"@{entry_type}{{{key},"]
     lines.append(f"  author = {{{authors_str}}},")
     lines.append(f"  title = {{{{{title_str}}}}},")
     if is_arxiv:
         lines.append("  publisher = {arXiv},")
-        if paper.get("arxiv_id"):
-            lines.append(f"  eprint = {{{paper['arxiv_id']}}},")
+        if arxiv_id:
+            lines.append(f"  eprint = {{{arxiv_id}}},")
             lines.append("  archivePrefix = {arXiv},")
+    elif is_posted:
+        lines.append(f"  publisher = {{{venue_str}}},")
+        lines.append("  note = {Preprint / Research Archive},")
+    elif is_proceedings:
+        lines.append(f"  booktitle = {{{venue_str}}},")
     else:
         lines.append(f"  journal = {{{venue_str}}},")
     lines.append(f"  year = {{{year}}},")
@@ -516,6 +579,14 @@ def main() -> None:
         p["bib_key"] = make_bib_key(p["authors"], p["year"], p["title"], used_keys)
 
     all_included = included_db + foundational_papers
+
+    # Làm sạch venue (không bao giờ để 'OpenAlex' hoặc HTML entity) bằng CrossRef nếu cần
+    with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True) as client:
+        for p in all_included:
+            clean_venue, cr_type = resolve_clean_venue(client, p)
+            p["venue"] = clean_venue
+            if cr_type:
+                p["crossref_type"] = cr_type
 
     # Lưu screening_log.csv
     LOG_CSV_PATH.parent.mkdir(parents=True, exist_ok=True)

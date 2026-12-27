@@ -28,10 +28,11 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small\textit{Xử lý ngôn ngữ tự nhiên và ứng dụng — Học kỳ I, 2026}}
-\rhead{\small\textit{ĐT-08: Hybrid Graph-RAG Toán THCS}}
-\lfoot{\small ĐHKHTN -- ĐHQGHN}
-\rfoot{\small Trang \thepage}
+\setlength{\headheight}{14pt}
+\lhead{\footnotesize\textit{Xử lý ngôn ngữ tự nhiên \& Ứng dụng --- HK I, 2026}}
+\rhead{\footnotesize\textit{ĐT-08: Hybrid Graph-RAG Toán THCS}}
+\lfoot{\footnotesize ĐHKHTN -- ĐHQGHN}
+\rfoot{\footnotesize Trang \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
@@ -105,12 +106,11 @@ Quy trình tìm kiếm, sàng lọc và tổng hợp tài liệu tuân thủ chu
 \subsection{Chuỗi truy vấn và Nguồn cơ sở dữ liệu}
 Chuỗi truy vấn chuẩn áp dụng cho giai đoạn \textbf{2021--2026}:
 \begin{quote}
-\small\ttfamily
-("retrieval-augmented generation" OR "hybrid retrieval" OR "graph RAG")\\
-AND ("curriculum" OR "textbook" OR "math tutoring" OR "prerequisite graph")
+\small\ttfamily\raggedright
+("retrieval-augmented generation" OR "hybrid retrieval" OR "graph RAG") AND ("curriculum" OR "textbook" OR "math tutoring" OR "prerequisite graph")
 \end{quote}
 
-Ba nguồn thu thập tự động bao phủ các hội nghị/tạp chí mục tiêu (ACM SIGIR, ACL Anthology, IEEE Xplore, Scopus và arXiv) gồm: \textbf{OpenAlex API} ($n = 140$), \textbf{CrossRef API} ($n = 120$), và \textbf{arXiv API} ($n = 104$), tổng cộng \textbf{364 bản ghi thô}. Song song đó, nhánh \textit{Other methods} (Snowballing có chủ đích) bổ sung \textbf{10 công trình nền tảng và bộ chuẩn đánh giá} bắt buộc cho thiết kế hệ thống và đối chiếu thuật toán: PRISMA 2020 \cite{page2021prisma}, BM25 \cite{robertson2009bm25}, RRF \cite{cormack2009rrf}, RAG \cite{lewis2020rag}, MOOCCubeX \cite{yu2021mooccubex}, RAGAS \cite{es2024ragas}, GraphRAG \cite{edge2024graphrag}, BGE-M3 \cite{chen2024bgem3}, Multilingual-E5 \cite{wang2024multilinguale5}, và nghiên cứu đề xuất lộ trình tiên quyết gần đây \cite{prereq2026reliable}.
+Ba nguồn thu thập tự động bao phủ các hội nghị/tạp chí mục tiêu (ACM SIGIR, ACL Anthology, IEEE Xplore, Scopus và arXiv) gồm: \textbf{OpenAlex API} ($n = 140$), \textbf{CrossRef API} ($n = 120$), và \textbf{arXiv API} ($n = 104$), tổng cộng \textbf{364 bản ghi thô}. Song song đó, nhánh \textit{Other methods} (Snowballing có chủ đích) bổ sung \textbf{10 công trình nền tảng và bộ chuẩn đánh giá} bắt buộc cho thiết kế hệ thống và đối chiếu thuật toán: PRISMA 2020 \cite{page2021prisma}, BM25 \cite{robertson2009bm25}, RRF \cite{cormack2009rrf}, RAG \cite{lewis2020rag}, MOOCCubeX \cite{yu2021mooccubex}, RAGAS \cite{es2024ragas}, GraphRAG \cite{edge2024graphrag}, BGE-M3 \cite{chen2024bgem3}, Multilingual-E5 \cite{wang2024multilinguale5}, và nghiên cứu đề xuất lộ trình tiên quyết gần đây \cite{prereq2026reliable}. Cả 10 công trình ở nhánh \textit{Other methods} này đều được tuyển chọn có chủ đích (\textit{purposive selection}) làm cơ sở lý thuyết nền tảng và chuẩn đánh giá bắt buộc, do đó được đưa thẳng sang bước kiểm chứng DOI/arXiv tự động thay vì đi qua bộ lọc chủ đề từ cơ sở dữ liệu.
 
 \subsection{Tiêu chí chọn lọc (IC) và loại trừ (EC)}
 \begin{itemize}[leftmargin=1.5em]
@@ -139,25 +139,37 @@ Bảng~\ref{tab:comparison} tổng hợp và đối chiếu các công trình ti
   \caption{Đối chiếu các nghiên cứu tiêu biểu thuộc 3 trụ cột của đề tài ĐT-08 (2021--2026).}
   \label{tab:comparison}
   \scriptsize
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.2cm} X}
+  \renewcommand{\arraystretch}{1.28}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{2.85cm} >{\raggedright\arraybackslash}X}
     \toprule
-    \textbf{Nghiên cứu} & \textbf{Trụ cột} & \textbf{Kỹ thuật lõi} & \textbf{Miền / Dữ liệu} & \textbf{Hạn chế so với bài toán ĐT-08} \\
+    \textbf{Nghiên cứu} & \textbf{Trụ cột} & \textbf{Kỹ thuật lõi \& Điểm nổi bật} & \textbf{Miền / Dữ liệu} & \textbf{Hạn chế so với bài toán ĐT-08} \\
     \midrule
-    Rao et al. (2026) \cite{rao2026benchmarking} & Hybrid Retrieval & Đối chiếu Sparse, Dense, Hybrid cho SGK STEM & NCERT-RAG-Eval (SGK Ấn Độ) & Tập trung truy xuất đoạn văn bản phẳng, chưa tích hợp cạnh tiên quyết liên lớp. \\
-    Ateya et al. (2026) \cite{ateya2026chsr} & Hybrid Retrieval & Curriculum-gated Hybrid Retrieval + RRF & Educational RAG Benchmark & Chống rò rỉ đáp án tốt nhưng chưa mở rộng đồ thị tiên quyết 1--2 bước khi học sinh hổng nền. \\
-    Guan et al. (2026) \cite{guan2026educhatqa} & Hybrid Retrieval & Curriculum-aware Hybrid Retrieval + Teacher Prompting & Textbook QA (tiếng Anh/Trung) & Chưa có cấu trúc thẻ tri thức nguyên tử và kiểm chứng cho Toán THCS tiếng Việt. \\
-    Rugemalila et al. (2026) \cite{rugemalila2026curriculum} & Hybrid Retrieval & Curriculum-Aware RAG song ngữ tài nguyên thấp & Trường THCS Swahili--Anh & Giải quyết tốt bài toán song ngữ nhưng thiếu biểu diễn cấu trúc phụ thuộc giữa các khái niệm toán. \\
-    Tallam (2026) \cite{tallam2026when}; Muthusami (2026) \cite{muthusami2026hybrid} & Hybrid Retrieval & Khảo sát \& thực nghiệm Sparse--Dense Fusion (BM25/SPLADE + DPR) & Đa miền & Khẳng định lợi thế của RRF/Fusion nhưng mang tính tổng quát, chưa đặc thù cho sư phạm toán. \\
+    Rao et al. (2026) \cite{rao2026benchmarking} & Hybrid Retrieval & So sánh BM25, FAISS Dense và RRF trên Recall, Precision, Faithfulness. & NCERT-RAG-Eval (237 chunk SGK STEM Ấn Độ) & Truy xuất đoạn văn bản phẳng, chưa tích hợp cạnh tiên quyết liên lớp. \\
+    \addlinespace[3pt]
+    Ateya et al. (2026) \cite{ateya2026chsr} & Hybrid Retrieval & Curriculum-gated Hybrid Retrieval + RRF kèm đánh giá chống rò rỉ đáp án. & Educational RAG Benchmark & Chưa mở rộng đồ thị tiên quyết 1--2 bước khi học sinh hổng kiến thức nền. \\
+    \addlinespace[3pt]
+    Guan et al. (2026) \cite{guan2026educhatqa} & Hybrid Retrieval & Curriculum-aware Hybrid Retrieval + Teacher Prompting; đánh giá QA \& RAGAS. & Textbook QA (tiếng Anh / Trung) & Chưa có cấu trúc thẻ tri thức nguyên tử và kiểm chứng cho Toán THCS Việt Nam. \\
+    \addlinespace[3pt]
+    Rugemalila et al. (2026) \cite{rugemalila2026curriculum} & Hybrid Retrieval & Curriculum-Aware RAG song ngữ cho ngữ cảnh tài nguyên thấp. & Trường THCS Swahili--Anh & Giải quyết tốt bài toán song ngữ nhưng thiếu biểu diễn phụ thuộc giữa các khái niệm toán. \\
+    \addlinespace[3pt]
+    Tallam (2026) \cite{tallam2026when}; Muthusami (2026) \cite{muthusami2026hybrid} & Hybrid Retrieval & Khảo sát \& thực nghiệm Sparse--Dense Fusion (BM25/SPLADE + DPR). & Đa miền; BEIR (FiQA, TREC-COVID) & Khẳng định lợi thế của RRF/Fusion nhưng mang tính tổng quát, chưa đặc thù cho sư phạm toán. \\
     \midrule
-    Edge et al. (2024) \cite{edge2024graphrag} & Graph-RAG & Microsoft GraphRAG (đồ thị thực thể + tóm tắt cộng đồng) & Truy vấn tổng hợp toàn cục & Chi phí xây dựng đồ thị lớn, thiết kế cho câu hỏi tóm tắt toàn cục hơn là truy vết tiên quyết sư phạm. \\
-    Saleh et al. (2025) \cite{saleh2025subgraph}; Dwivedi (2026) \cite{dwivedi2026knowledge} & Graph-RAG & SubGraph RAG \& Multi-hop KG-RAG & QA đa bước tổng quát & Chứng minh hiệu quả duyệt đồ thị con đa bước nhưng chưa gắn ràng buộc chương trình học theo khối lớp. \\
-    Knollmeyer (2025) \cite{knollmeyer2025document}; Chinthareddy (2026) \cite{chinthareddy2026reliable} & Graph-RAG & Document GraphRAG; So sánh đồ thị cấu trúc vs. LLM-KG & Công nghiệp \& Mã nguồn & Gợi ý quan trọng: đồ thị có cấu trúc tường minh đáng tin cậy hơn KG trích xuất tự do bằng LLM. \\
+    Edge et al. (2024) \cite{edge2024graphrag} & Graph-RAG & Microsoft GraphRAG (đồ thị thực thể + tóm tắt cộng đồng theo cấp độ). & Truy vấn tổng hợp toàn cục & Chi phí xây dựng đồ thị lớn, hướng tới tóm tắt toàn cục hơn là truy vết tiên quyết sư phạm. \\
+    \addlinespace[3pt]
+    Saleh et al. (2025) \cite{saleh2025subgraph}; Dwivedi (2026) \cite{dwivedi2026knowledge} & Graph-RAG & SubGraph RAG \& Multi-hop KG-RAG (gộp và sắp xếp bộ ba tri thức). & QA đa bước tổng quát & Chứng minh hiệu quả duyệt đồ thị con đa bước nhưng chưa gắn ràng buộc chương trình theo khối lớp. \\
+    \addlinespace[3pt]
+    Knollmeyer (2025) \cite{knollmeyer2025document}; Chinthareddy (2026) \cite{chinthareddy2026reliable} & Graph-RAG & Document GraphRAG; đối chiếu đồ thị cấu trúc tường minh vs. LLM-KG. & Công nghiệp \& Mã nguồn & Gợi ý quan trọng: đồ thị có cấu trúc tường minh đáng tin cậy hơn KG trích xuất tự do bằng LLM. \\
     \midrule
-    Dong et al. (2023) \cite{dong2023build} & Prerequisite Tutoring & KG-RAG cho Gia sư AI thích ứng theo môn học & Khóa học đại học & Mô tả kiến trúc tổng quát, chưa chuẩn hóa Pydantic Tool Contract cho vòng lặp đa tác nhân. \\
-    Liang et al. (2026) \cite{liang2026kgraph} & Prerequisite Tutoring & K12-KGraph: Đồ thị tri thức căn chỉnh chương trình K-12 & Chương trình K-12 (không phải VN) & Đồ thị lớn nhưng khác cấu trúc phân môn GDPT 2018 Việt Nam. \\
-    P\'erez-Cebreros et al. (2026) \cite{prezcebreros2026graphrag} & Prerequisite Tutoring & GraphRAG dùng Prerequisite KG để sinh bài đánh giá Toán & Toán học phổ thông & Tập trung sinh đề đánh giá, chưa tối ưu cho nhánh \texttt{remediate\_step} trực tuyến. \\
-    Umair et al. (2026) \cite{umair2026behavioral}; Ho et al. (2026) \cite{ho2026edumsra} & Prerequisite Tutoring & Multi-Agent Math Tutor với RAG \& MCP/ACP & Hội thoại gia sư--học sinh & Cho thấy xu hướng đóng gói RAG thành công cụ chuẩn hóa, tạo tiền đề cho \texttt{turn\_graph.py}. \\
-    Yu et al. (2021) \cite{yu2021mooccubex}; Prereq (2026) \cite{prereq2026reliable} & Prerequisite Tutoring & MOOCCubeX \& Lộ trình học nhận thức tiên quyết & MOOC / Giáo dục đại học & Cung cấp chuẩn đối chiếu đồ thị DAG tiên quyết nhưng cần điều chỉnh sang Toán THCS Việt Nam. \\
+    Dong et al. (2023) \cite{dong2023build} & Prerequisite Tutoring & KG-RAG cho Gia sư AI thích ứng theo cấu trúc môn học. & Khóa học đại học & Mô tả kiến trúc tổng quát, chưa chuẩn hóa Pydantic Tool Contract cho vòng lặp đa tác nhân. \\
+    \addlinespace[3pt]
+    Liang et al. (2026) \cite{liang2026kgraph} & Prerequisite Tutoring & K12-KGraph: Đồ thị tri thức căn chỉnh chương trình K-12. & Chương trình K-12 (ngoài Việt Nam) & Đồ thị lớn nhưng khác cấu trúc phân môn GDPT 2018 Việt Nam. \\
+    \addlinespace[3pt]
+    P\'erez-Cebreros et al. (2026) \cite{prezcebreros2026graphrag} & Prerequisite Tutoring & GraphRAG dùng Prerequisite KG để sinh bài đánh giá môn Toán. & Toán học phổ thông & Tập trung sinh đề đánh giá, chưa tối ưu cho nhánh \texttt{remediate\_step} trực tuyến. \\
+    \addlinespace[3pt]
+    Umair et al. (2026) \cite{umair2026behavioral}; Ho et al. (2026) \cite{ho2026edumsra} & Prerequisite Tutoring & Multi-Agent Math Tutor kết hợp RAG \& giao thức MCP/ACP. & Hội thoại gia sư--học sinh & Cho thấy xu hướng đóng gói RAG thành công cụ chuẩn hóa, tạo tiền đề cho \texttt{turn\_graph.py}. \\
+    \addlinespace[3pt]
+    Yu et al. (2021) \cite{yu2021mooccubex}; Hafiz et al. (2026) \cite{prereq2026reliable} & Prerequisite Tutoring & MOOCCubeX \& Lộ trình học nhận thức tiên quyết có độ tin cậy dài hạn. & MOOC / Giáo dục đại học & Cung cấp chuẩn đối chiếu đồ thị DAG tiên quyết nhưng cần điều chỉnh sang Toán THCS Việt Nam. \\
     \bottomrule
   \end{tabularx}
 \end{table}
