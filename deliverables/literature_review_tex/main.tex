@@ -18,6 +18,7 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
 \usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
 
 \definecolor{husblue}{HTML}{1B365D}
@@ -107,7 +108,8 @@ Quy trình tìm kiếm, sàng lọc và tổng hợp tài liệu tuân thủ chu
 Chuỗi truy vấn chuẩn áp dụng cho giai đoạn \textbf{2021--2026}:
 \begin{quote}
 \small\ttfamily\raggedright
-("retrieval-augmented generation" OR "hybrid retrieval" OR "graph RAG") AND ("curriculum" OR "textbook" OR "math tutoring" OR "prerequisite graph")
+("retrieval-augmented generation"\ OR\ "hybrid retrieval"\ OR\ "graph RAG")\\
+AND\ ("curriculum"\ OR\ "textbook"\ OR\ "math tutoring"\ OR\ "prerequisite graph")
 \end{quote}
 
 Ba nguồn thu thập tự động bao phủ các hội nghị/tạp chí mục tiêu (ACM SIGIR, ACL Anthology, IEEE Xplore, Scopus và arXiv) gồm: \textbf{OpenAlex API} ($n = 140$), \textbf{CrossRef API} ($n = 120$), và \textbf{arXiv API} ($n = 104$), tổng cộng \textbf{364 bản ghi thô}. Song song đó, nhánh \textit{Other methods} (Snowballing có chủ đích) bổ sung \textbf{10 công trình nền tảng và bộ chuẩn đánh giá} bắt buộc cho thiết kế hệ thống và đối chiếu thuật toán: PRISMA 2020 \cite{page2021prisma}, BM25 \cite{robertson2009bm25}, RRF \cite{cormack2009rrf}, RAG \cite{lewis2020rag}, MOOCCubeX \cite{yu2021mooccubex}, RAGAS \cite{es2024ragas}, GraphRAG \cite{edge2024graphrag}, BGE-M3 \cite{chen2024bgem3}, Multilingual-E5 \cite{wang2024multilinguale5}, và nghiên cứu đề xuất lộ trình tiên quyết gần đây \cite{prereq2026reliable}. Cả 10 công trình ở nhánh \textit{Other methods} này đều được tuyển chọn có chủ đích (\textit{purposive selection}) làm cơ sở lý thuyết nền tảng và chuẩn đánh giá bắt buộc, do đó được đưa thẳng sang bước kiểm chứng DOI/arXiv tự động thay vì đi qua bộ lọc chủ đề từ cơ sở dữ liệu.

@@ -150,7 +150,7 @@ def escape_bibtex(text: str) -> str:
         "\u2010": "-",
         "\u2013": "--",
         "\u2014": "---",
-        "\u00ae": r"\textregistered{}",
+        "\u00ae": "",
     }
     for k, v in unicode_map.items():
         text = text.replace(k, v)
