@@ -1,0 +1,847 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d8" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d7" for="node" attr.name="num_cards" attr.type="long" />
+  <key id="d6" for="node" attr.name="chunk_ids" attr.type="string" />
+  <key id="d5" for="node" attr.name="curriculum_ref" attr.type="string" />
+  <key id="d4" for="node" attr.name="summary" attr.type="string" />
+  <key id="d3" for="node" attr.name="domain" attr.type="string" />
+  <key id="d2" for="node" attr.name="grade" attr.type="long" />
+  <key id="d1" for="node" attr.name="title" attr.type="string" />
+  <key id="d0" for="node" attr.name="skill_id" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="algebra.algebraic_expressions">
+      <data key="d0">algebra.algebraic_expressions</data>
+      <data key="d1">Biểu thức đại số</data>
+      <data key="d2">7</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Biểu thức đại số là biểu thức chứa số và chữ, cách tính giá trị là thay số vào biến rồi tính toán.</data>
+      <data key="d5">Toán 7 - Tập 2 - Chương VII: Biểu thức đại số và đa thức một biến (GDPT 2018)</data>
+      <data key="d6">kc_algebra_algebraic_expressions_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="algebra.cube_root">
+      <data key="d0">algebra.cube_root</data>
+      <data key="d1">Khái niệm căn bậc ba và tính chất cơ bản</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Căn bậc ba của số $a$ là số $x$ thỏa mãn $x^3 = a$, xác định với mọi số thực $a$.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương III: Căn bậc hai và căn bậc ba (GDPT 2018)</data>
+      <data key="d6">kc_algebra_cube_root_01,kc_algebra_cube_root_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.factoring_common_factor">
+      <data key="d0">algebra.factoring_common_factor</data>
+      <data key="d1">Phương pháp đặt nhân tử chung và nhóm hạng tử để phân tích đa thức thành nhân tử</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Phân tích đa thức thành nhân tử bằng cách tìm nhân tử chung hoặc nhóm các hạng tử phù hợp để làm xuất hiện nhân tử chung mới.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương II: Hằng đẳng thức đáng nhớ và ứng dụng (GDPT 2018)</data>
+      <data key="d6">kc_algebra_factoring_common_factor_01,kc_algebra_factoring_common_factor_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.factoring_polynomials">
+      <data key="d0">algebra.factoring_polynomials</data>
+      <data key="d1">Phân tích đa thức thành nhân tử bằng phương pháp phối hợp</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Phân tích đa thức thành nhân tử bằng phương pháp phối hợp là kết hợp linh hoạt đặt nhân tử chung, hằng đẳng thức và nhóm hạng tử.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương II: Hằng đẳng thức đáng nhớ và ứng dụng (GDPT 2018)</data>
+      <data key="d6">kc_algebra_factoring_polynomials_01,kc_algebra_factoring_polynomials_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.identities_cubes">
+      <data key="d0">algebra.identities_cubes</data>
+      <data key="d1">Hằng đẳng thức lập phương của một tổng, lập phương của một hiệu và tổng, hiệu hai lập phương</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Các hằng đẳng thức bậc ba gồm lập phương của tổng/hiệu $(A \pm B)^3 = A^3 \pm 3A^2B + 3AB^2 \pm B^3$ và tổng/hiệu hai lập phương $A^3 \pm B^3 = (A \pm B)(A^2 \mp AB + B^2)$.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương II: Hằng đẳng thức đáng nhớ và ứng dụng (GDPT 2018)</data>
+      <data key="d6">kc_algebra_identities_cubes_01,kc_algebra_identities_cubes_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.identities_squares">
+      <data key="d0">algebra.identities_squares</data>
+      <data key="d1">Hằng đẳng thức bình phương của một tổng, bình phương của một hiệu và hiệu hai bình phương</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Ba hằng đẳng thức cơ bản gồm bình phương của một tổng $(A+B)^2 = A^2 + 2AB + B^2$, bình phương của một hiệu $(A-B)^2 = A^2 - 2AB + B^2$, và hiệu hai bình phương $A^2 - B^2 = (A-B)(A+B)$.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương II: Hằng đẳng thức đáng nhớ và ứng dụng (GDPT 2018)</data>
+      <data key="d6">kc_algebra_identities_squares_01,kc_algebra_identities_squares_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.linear_eq_basic">
+      <data key="d0">algebra.linear_eq_basic</data>
+      <data key="d1">Định nghĩa và quy tắc biến đổi phương trình bậc nhất một ẩn</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Phương trình bậc nhất một ẩn có dạng $ax + b = 0$ ($a \neq 0$), được giải bằng quy tắc chuyển vế và quy tắc nhân.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương VII: Phương trình bậc nhất và hàm số bậc nhất (GDPT 2018)</data>
+      <data key="d6">kc_algebra_linear_eq_basic_01,kc_algebra_linear_eq_basic_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.linear_eq_brackets">
+      <data key="d0">algebra.linear_eq_brackets</data>
+      <data key="d1">Công thức và phương pháp giải phương trình có ngoặc và mẫu</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Phương pháp khử mẫu, phá ngoặc và thu gọn để giải phương trình bậc nhất.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương VII: Phương trình bậc nhất và hàm số bậc nhất (GDPT 2018)</data>
+      <data key="d6">kc_algebra_linear_eq_brackets_01,kc_algebra_linear_eq_brackets_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.linear_eq_word_problems">
+      <data key="d0">algebra.linear_eq_word_problems</data>
+      <data key="d1">Công thức và các bước giải bài toán thực tế bằng cách lập phương trình</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Quy trình 3 bước giải bài toán thực tế bằng cách lập phương trình: Lập phương trình, giải phương trình, và kết luận.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương VII: Phương trình bậc nhất và hàm số bậc nhất (GDPT 2018)</data>
+      <data key="d6">kc_algebra_linear_eq_word_problems_01,kc_algebra_linear_eq_word_problems_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.linear_inequality">
+      <data key="d0">algebra.linear_inequality</data>
+      <data key="d1">Tính chất liên hệ giữa thứ tự và phép tính, bất phương trình bậc nhất một ẩn</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Các tính chất của bất đẳng thức và phương pháp giải bất phương trình bậc nhất một ẩn với chú ý đổi chiều khi nhân/chia số âm.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương II: Phương trình và bất phương trình bậc nhất một ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_linear_inequality_01,kc_algebra_linear_inequality_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.linear_system_methods">
+      <data key="d0">algebra.linear_system_methods</data>
+      <data key="d1">Phương pháp giải hệ hai phương trình bậc nhất hai ẩn</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Hai phương pháp chính giải hệ phương trình bậc nhất hai ẩn là phương pháp thế và phương pháp cộng đại số.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương I: Phương trình và hệ hai phương trình bậc nhất hai ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_linear_system_methods_01,kc_algebra_linear_system_methods_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.linear_system_two_vars">
+      <data key="d0">algebra.linear_system_two_vars</data>
+      <data key="d1">Phương trình bậc nhất hai ẩn và hệ hai phương trình</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Phương trình bậc nhất hai ẩn có dạng $ax + by = c$ và hệ gồm hai phương trình dạng này xét nghiệm chung.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương I: Phương trình và hệ hai phương trình bậc nhất hai ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_linear_system_two_vars_01,kc_algebra_linear_system_two_vars_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.linear_system_word_problems">
+      <data key="d0">algebra.linear_system_word_problems</data>
+      <data key="d1">Phương pháp giải bài toán bằng cách lập hệ phương trình</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Các bước giải bài toán thực tế bằng hệ phương trình gồm: lập hệ phương trình, giải hệ phương trình và kiểm tra điều kiện để kết luận.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương I: Phương trình và hệ hai phương trình bậc nhất hai ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_linear_system_word_problems_01,kc_algebra_linear_system_word_problems_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.multivar_polynomial">
+      <data key="d0">algebra.multivar_polynomial</data>
+      <data key="d1">Đơn thức và đa thức nhiều biến</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Đơn thức là tích các số và biến; đa thức là tổng các đơn thức; thực hiện các phép tính bằng cách thu gọn hạng tử đồng dạng.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương I: Đa thức (GDPT 2018)</data>
+      <data key="d6">kc_algebra_multivar_polynomial_01,kc_algebra_multivar_polynomial_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.product_and_fractional_eq">
+      <data key="d0">algebra.product_and_fractional_eq</data>
+      <data key="d1">Phương pháp giải phương trình tích và phương trình chứa ẩn ở mẫu</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Cách giải phương trình tích bằng cách đưa về tích các nhân tử bằng 0 và phương trình chứa ẩn ở mẫu bằng cách quy đồng, khử mẫu.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương II: Phương trình và bất phương trình bậc nhất một ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_product_and_fractional_eq_01,kc_algebra_product_and_fractional_eq_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.quadratic_formula">
+      <data key="d0">algebra.quadratic_formula</data>
+      <data key="d1">Công thức nghiệm của phương trình bậc hai một ẩn</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Công thức nghiệm phương trình bậc hai dựa vào biệt thức $\Delta = b^2 - 4ac$ hoặc $\Delta' = (b')^2 - ac$.</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_quadratic_formula_01,kc_algebra_quadratic_formula_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.quadratic_word_problems">
+      <data key="d0">algebra.quadratic_word_problems</data>
+      <data key="d1">Phương pháp giải bài toán thực tế bằng cách lập phương trình bậc hai</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Các bước giải bài toán thực tế bằng phương trình bậc hai bao gồm lập phương trình, giải phương trình và đối chiếu điều kiện thực tế để chọn nghiệm.</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_quadratic_word_problems_01,kc_algebra_quadratic_word_problems_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.ratio_proportion">
+      <data key="d0">algebra.ratio_proportion</data>
+      <data key="d1">Tỉ lệ thức và tính chất của dãy tỉ số bằng nhau</data>
+      <data key="d2">7</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Tỉ lệ thức $\frac{a}{b} = \frac{c}{d}$ có tính chất $ad = bc$ và mở rộng thành tính chất dãy tỉ số bằng nhau.</data>
+      <data key="d5">Toán 7 - Tập 2 - Chương VI: Tỉ lệ thức và đại lượng tỉ lệ (GDPT 2018)</data>
+      <data key="d6">kc_algebra_ratio_proportion_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="algebra.rational_expressions">
+      <data key="d0">algebra.rational_expressions</data>
+      <data key="d1">Định nghĩa phân thức đại số và điều kiện xác định</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Phân thức đại số có dạng $\frac{A}{B}$ với $B \neq 0$. Điều kiện xác định là mẫu thức khác $0$.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương VI: Phân thức đại số (GDPT 2018)</data>
+      <data key="d6">kc_algebra_rational_expressions_01,kc_algebra_rational_expressions_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.rational_operations">
+      <data key="d0">algebra.rational_operations</data>
+      <data key="d1">Quy tắc các phép tính cộng, trừ, nhân, chia phân thức</data>
+      <data key="d2">8</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Tổng hợp các công thức cộng, trừ, nhân, chia phân thức đại số và quy tắc quy đồng mẫu thức.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương VI: Phân thức đại số (GDPT 2018)</data>
+      <data key="d6">kc_algebra_rational_operations_01,kc_algebra_rational_operations_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.single_var_polynomial">
+      <data key="d0">algebra.single_var_polynomial</data>
+      <data key="d1">Đa thức một biến và các phép tính cơ bản</data>
+      <data key="d2">7</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Đa thức một biến $P(x)$ có bậc là số mũ lớn nhất; các phép tính cộng, trừ, nhân tuân theo quy tắc thu gọn hạng tử đồng dạng.</data>
+      <data key="d5">Toán 7 - Tập 2 - Chương VII: Biểu thức đại số và đa thức một biến (GDPT 2018)</data>
+      <data key="d6">kc_algebra_single_var_polynomial_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="algebra.square_root_rules">
+      <data key="d0">algebra.square_root_rules</data>
+      <data key="d1">Căn thức bậc hai và hằng đẳng thức sqrt(A^2) = |A|</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Căn thức $\sqrt{A}$ xác định khi $A \geq 0$ và có hằng đẳng thức $\sqrt{A^2} = |A|$.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương III: Căn bậc hai và căn bậc ba (GDPT 2018)</data>
+      <data key="d6">kc_algebra_square_root_rules_01,kc_algebra_square_root_rules_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.square_root_transform">
+      <data key="d0">algebra.square_root_transform</data>
+      <data key="d1">Các phép biến đổi căn thức bậc hai: Khai phương, đưa thừa số và trục căn thức</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Các công thức khai phương tích thương, đưa thừa số và trục căn thức ở mẫu.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương III: Căn bậc hai và căn bậc ba (GDPT 2018)</data>
+      <data key="d6">kc_algebra_square_root_transform_01,kc_algebra_square_root_transform_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="algebra.vieta_formulas">
+      <data key="d0">algebra.vieta_formulas</data>
+      <data key="d1">Định lý Vi-ét thuận và đảo</data>
+      <data key="d2">9</data>
+      <data key="d3">algebra</data>
+      <data key="d4">Định lý Vi-ét liên hệ giữa nghiệm và hệ số của phương trình bậc hai: $x_1 + x_2 = \frac{-b}{a}$ và $x_1 x_2 = \frac{c}{a}$.</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d6">kc_algebra_vieta_formulas_01,kc_algebra_vieta_formulas_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="functions.coordinate_plane_intro">
+      <data key="d0">functions.coordinate_plane_intro</data>
+      <data key="d1">Hệ trục tọa độ Oxy và đại lượng tỉ lệ</data>
+      <data key="d2">7</data>
+      <data key="d3">functions</data>
+      <data key="d4">Hệ trục tọa độ Oxy dùng để xác định vị trí điểm bằng cặp số $(x; y)$, liên quan đến đại lượng tỉ lệ thuận $y=kx$ và tỉ lệ nghịch $y=a/x$.</data>
+      <data key="d5">Toán 7 - Tập 2 - Chương VI: Đại lượng tỉ lệ (GDPT 2018)</data>
+      <data key="d6">kc_functions_coordinate_plane_intro_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="functions.linear_function">
+      <data key="d0">functions.linear_function</data>
+      <data key="d1">Khái niệm hàm số bậc nhất</data>
+      <data key="d2">8</data>
+      <data key="d3">functions</data>
+      <data key="d4">Hàm số bậc nhất có dạng $y = ax + b$ với $a \neq 0$, tập xác định là $\mathbb{R}$.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương VII: Phương trình bậc nhất và hàm số bậc nhất (GDPT 2018)</data>
+      <data key="d6">kc_functions_linear_function_01,kc_functions_linear_function_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="functions.linear_graph_slope">
+      <data key="d0">functions.linear_graph_slope</data>
+      <data key="d1">Đồ thị và hệ số góc của hàm số bậc nhất</data>
+      <data key="d2">8</data>
+      <data key="d3">functions</data>
+      <data key="d4">Đồ thị $y = ax + b$ là đường thẳng có hệ số góc $a$, quyết định tính đồng biến, nghịch biến và vị trí tương đối.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương VII: Phương trình bậc nhất và hàm số bậc nhất (GDPT 2018)</data>
+      <data key="d6">kc_functions_linear_graph_slope_01,kc_functions_linear_graph_slope_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="functions.quadratic_function">
+      <data key="d0">functions.quadratic_function</data>
+      <data key="d1">Hàm số bậc hai $y = ax^2$ và đồ thị Parabol</data>
+      <data key="d2">9</data>
+      <data key="d3">functions</data>
+      <data key="d4">Hàm số $y = ax^2$ ($a \neq 0$) có đồ thị là Parabol nhận gốc tọa độ làm đỉnh và trục tung làm trục đối xứng.</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d6">kc_functions_quadratic_function_01,kc_functions_quadratic_function_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.angles_parallel_lines">
+      <data key="d0">geometry.angles_parallel_lines</data>
+      <data key="d1">Góc đối đỉnh và dấu hiệu nhận biết hai đường thẳng song song</data>
+      <data key="d2">7</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Góc đối đỉnh bằng nhau; các góc so le trong hoặc đồng vị bằng nhau là dấu hiệu nhận biết hai đường thẳng song song.</data>
+      <data key="d5">Toán 7 - Tập 1 - Chương III: Góc và đường thẳng song song (GDPT 2018)</data>
+      <data key="d6">kc_geometry_angles_parallel_lines_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="geometry.central_inscribed_angles">
+      <data key="d0">geometry.central_inscribed_angles</data>
+      <data key="d1">Định lý góc nội tiếp và góc ở tâm</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Góc ở tâm bằng số đo cung bị chắn, góc nội tiếp bằng nửa số đo cung bị chắn.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương V: Đường tròn (GDPT 2018)</data>
+      <data key="d6">kc_geometry_central_inscribed_angles_01,kc_geometry_central_inscribed_angles_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.circle_chords_symmetry">
+      <data key="d0">geometry.circle_chords_symmetry</data>
+      <data key="d1">Quan hệ vuông góc giữa đường kính và dây cung</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Đường kính vuông góc với dây cung thì đi qua trung điểm của dây đó và ngược lại.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương V: Đường tròn (GDPT 2018)</data>
+      <data key="d6">kc_geometry_circle_chords_symmetry_01,kc_geometry_circle_chords_symmetry_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.circle_tangent_positions">
+      <data key="d0">geometry.circle_tangent_positions</data>
+      <data key="d1">Tính chất của hai tiếp tuyến cắt nhau</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Hai tiếp tuyến cắt nhau tạo ra tính chất cách đều tiếp điểm và các đường phân giác.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương V: Đường tròn (GDPT 2018)</data>
+      <data key="d6">kc_geometry_circle_tangent_positions_01,kc_geometry_circle_tangent_positions_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.inscribed_quadrilateral">
+      <data key="d0">geometry.inscribed_quadrilateral</data>
+      <data key="d1">Định lý về tứ giác nội tiếp đường tròn</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Tứ giác nội tiếp đường tròn là tứ giác có bốn đỉnh nằm trên một đường tròn, với tính chất đặc trưng là tổng hai góc đối diện bằng $180^\circ$.</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương IX: Đường tròn ngoại tiếp và đường tròn nội tiếp (GDPT 2018)</data>
+      <data key="d6">kc_geometry_inscribed_quadrilateral_01,kc_geometry_inscribed_quadrilateral_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.isosceles_equilateral_triangle">
+      <data key="d0">geometry.isosceles_equilateral_triangle</data>
+      <data key="d1">Tam giác cân, tam giác đều và đường trung trực</data>
+      <data key="d2">7</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Tam giác cân có hai cạnh và hai góc đáy bằng nhau; tam giác đều có ba góc $60^\circ$; điểm trên đường trung trực cách đều hai đầu mút.</data>
+      <data key="d5">Toán 7 - Tập 1 - Chương IV: Tam giác bằng nhau (GDPT 2018)</data>
+      <data key="d6">kc_geometry_isosceles_equilateral_triangle_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="geometry.pythagorean_theorem">
+      <data key="d0">geometry.pythagorean_theorem</data>
+      <data key="d1">Định lý Pythagore thuận và đảo</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Định lý Pythagore thuận $a^2 + b^2 = c^2$ trong tam giác vuông và định lý đảo để nhận biết tam giác vuông.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương IX: Tam giác đồng dạng (GDPT 2018)</data>
+      <data key="d6">kc_geometry_pythagorean_theorem_01,kc_geometry_pythagorean_theorem_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.quadrilaterals_angle_sum">
+      <data key="d0">geometry.quadrilaterals_angle_sum</data>
+      <data key="d1">Tổng bốn góc của một tứ giác</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Tổng số đo bốn góc trong một tứ giác lồi luôn bằng $360^\circ$, nghĩa là $\widehat{A} + \widehat{B} + \widehat{C} + \widehat{D} = 360^\circ$.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương III: Tứ giác (GDPT 2018)</data>
+      <data key="d6">kc_geometry_quadrilaterals_angle_sum_01,kc_geometry_quadrilaterals_angle_sum_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.rectangle_rhombus_square">
+      <data key="d0">geometry.rectangle_rhombus_square</data>
+      <data key="d1">Tính chất và dấu hiệu nhận biết hình chữ nhật, hình thoi, hình vuông</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Hình chữ nhật có bốn góc vuông và đường chéo bằng nhau; hình thoi có bốn cạnh bằng nhau và đường chéo vuông góc; hình vuông hội tụ cả hai.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương III: Tứ giác (GDPT 2018)</data>
+      <data key="d6">kc_geometry_rectangle_rhombus_square_01,kc_geometry_rectangle_rhombus_square_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.regular_polygons_rotation">
+      <data key="d0">geometry.regular_polygons_rotation</data>
+      <data key="d1">Đa giác đều và phép quay giữ nguyên đa giác đều</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Đa giác đều có các cạnh và góc bằng nhau, nhận phép quay tâm $O$ với góc quay là bội của $\frac{360^\circ}{n}$ làm phép quay giữ nguyên hình.</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương IX: Đường tròn ngoại tiếp và đường tròn nội tiếp (GDPT 2018)</data>
+      <data key="d6">kc_geometry_regular_polygons_rotation_01,kc_geometry_regular_polygons_rotation_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.right_triangle_congruence">
+      <data key="d0">geometry.right_triangle_congruence</data>
+      <data key="d1">Các trường hợp bằng nhau của tam giác vuông</data>
+      <data key="d2">7</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Tam giác vuông có các trường hợp bằng nhau đặc biệt như: hai cạnh góc vuông, cạnh huyền - góc nhọn, và cạnh huyền - cạnh góc vuông.</data>
+      <data key="d5">Toán 7 - Tập 1 - Chương IV: Tam giác bằng nhau (GDPT 2018)</data>
+      <data key="d6">kc_geometry_right_triangle_congruence_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="geometry.right_triangle_similarity">
+      <data key="d0">geometry.right_triangle_similarity</data>
+      <data key="d1">Định lý đồng dạng tam giác vuông</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Hai tam giác vuông đồng dạng khi có một góc nhọn bằng nhau hoặc tỉ lệ hai cạnh góc vuông bằng nhau.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương IX: Tam giác đồng dạng (GDPT 2018)</data>
+      <data key="d6">kc_geometry_right_triangle_similarity_01,kc_geometry_right_triangle_similarity_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.right_triangle_solving">
+      <data key="d0">geometry.right_triangle_solving</data>
+      <data key="d1">Hệ thức giữa cạnh và góc trong tam giác vuông và bài toán giải tam giác</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Các hệ thức liên hệ giữa cạnh và góc trong tam giác vuông và phương pháp giải tam giác vuông.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương IV: Hệ thức lượng trong tam giác vuông (GDPT 2018)</data>
+      <data key="d6">kc_geometry_right_triangle_solving_01,kc_geometry_right_triangle_solving_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.solid_cylinder_cone_sphere">
+      <data key="d0">geometry.solid_cylinder_cone_sphere</data>
+      <data key="d1">Công thức diện tích và thể tích hình trụ, hình nón, hình cầu</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Tổng hợp các công thức tính diện tích xung quanh và thể tích của hình trụ, hình nón và hình cầu theo bán kính và chiều cao.</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương X: Một số hình khối trong thực tiễn (GDPT 2018)</data>
+      <data key="d6">kc_geometry_solid_cylinder_cone_sphere_01,kc_geometry_solid_cylinder_cone_sphere_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.thales_theorem">
+      <data key="d0">geometry.thales_theorem</data>
+      <data key="d1">Định lý Thalès thuận và đảo trong tam giác</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Định lý Thalès thuận và đảo mô tả mối quan hệ tỉ lệ đoạn thẳng khi có đường thẳng song song cắt hai cạnh tam giác.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương IV: Định lý Thalès (GDPT 2018)</data>
+      <data key="d6">kc_geometry_thales_theorem_01,kc_geometry_thales_theorem_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.trapezoid_parallelogram">
+      <data key="d0">geometry.trapezoid_parallelogram</data>
+      <data key="d1">Tính chất và dấu hiệu nhận biết hình thang cân, hình bình hành</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Hình thang cân có hai góc kề một đáy bằng nhau; hình bình hành có các cạnh đối song song, bằng nhau và hai đường chéo cắt nhau tại trung điểm.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương III: Tứ giác (GDPT 2018)</data>
+      <data key="d6">kc_geometry_trapezoid_parallelogram_01,kc_geometry_trapezoid_parallelogram_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.triangle_angle_sum">
+      <data key="d0">geometry.triangle_angle_sum</data>
+      <data key="d1">Định lý tổng ba góc trong một tam giác</data>
+      <data key="d2">7</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Tổng ba góc trong một tam giác bằng $180^\circ$, và số đo góc ngoài bằng tổng hai góc trong không kề với nó.</data>
+      <data key="d5">Toán 7 - Tập 1 - Chương IV: Tam giác bằng nhau (GDPT 2018)</data>
+      <data key="d6">kc_geometry_triangle_angle_sum_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="geometry.triangle_congruence">
+      <data key="d0">geometry.triangle_congruence</data>
+      <data key="d1">Ba trường hợp bằng nhau của hai tam giác</data>
+      <data key="d2">7</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Hai tam giác bằng nhau theo ba trường hợp cơ bản: cạnh - cạnh - cạnh, cạnh - góc - cạnh và góc - cạnh - góc.</data>
+      <data key="d5">Toán 7 - Tập 1 - Chương IV: Tam giác bằng nhau (GDPT 2018)</data>
+      <data key="d6">kc_geometry_triangle_congruence_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="geometry.triangle_inequality_lines">
+      <data key="d0">geometry.triangle_inequality_lines</data>
+      <data key="d1">Quan hệ góc - cạnh và bất đẳng thức tam giác</data>
+      <data key="d2">7</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Cạnh lớn hơn đối diện với góc lớn hơn; tổng độ dài hai cạnh luôn lớn hơn cạnh còn lại trong một tam giác.</data>
+      <data key="d5">Toán 7 - Tập 2 - Chương IX: Quan hệ giữa các yếu tố trong một tam giác (GDPT 2018)</data>
+      <data key="d6">kc_geometry_triangle_inequality_lines_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="geometry.triangle_midsegment_bisector">
+      <data key="d0">geometry.triangle_midsegment_bisector</data>
+      <data key="d1">Đường trung bình và tính chất đường phân giác của tam giác</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Đường trung bình song song và bằng nửa cạnh thứ ba, còn đường phân giác chia cạnh đối diện thành hai đoạn tỉ lệ với hai cạnh kề.</data>
+      <data key="d5">Toán 8 - Tập 1 - Chương IV: Định lý Thalès (GDPT 2018)</data>
+      <data key="d6">kc_geometry_triangle_midsegment_bisector_01,kc_geometry_triangle_midsegment_bisector_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.triangle_similarity">
+      <data key="d0">geometry.triangle_similarity</data>
+      <data key="d1">Định nghĩa và ba trường hợp đồng dạng của hai tam giác</data>
+      <data key="d2">8</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Hai tam giác đồng dạng có các góc bằng nhau và các cạnh tỉ lệ, nhận biết qua ba trường hợp c.c.c, c.g.c và g.g.</data>
+      <data key="d5">Toán 8 - Tập 2 - Chương IX: Tam giác đồng dạng (GDPT 2018)</data>
+      <data key="d6">kc_geometry_triangle_similarity_01,kc_geometry_triangle_similarity_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="geometry.trig_ratios_acute_angle">
+      <data key="d0">geometry.trig_ratios_acute_angle</data>
+      <data key="d1">Định nghĩa các tỉ số lượng giác của góc nhọn</data>
+      <data key="d2">9</data>
+      <data key="d3">geometry</data>
+      <data key="d4">Tỉ số lượng giác góc nhọn bao gồm sin, cos, tan, cot, tính chất hai góc phụ nhau và bảng giá trị góc đặc biệt.</data>
+      <data key="d5">Toán 9 - Tập 1 - Chương IV: Hệ thức lượng trong tam giác vuông (GDPT 2018)</data>
+      <data key="d6">kc_geometry_trig_ratios_acute_angle_01,kc_geometry_trig_ratios_acute_angle_02</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="number.divisibility_gcd_lcm">
+      <data key="d0">number.divisibility_gcd_lcm</data>
+      <data key="d1">Tính chất chia hết, ƯCLN và BCNN</data>
+      <data key="d2">6</data>
+      <data key="d3">number</data>
+      <data key="d4">Khái niệm chia hết, cách tìm ƯCLN, BCNN qua phân tích thừa số nguyên tố và tính chất liên quan.</data>
+      <data key="d5">Toán 6 - Tập 1 - Chương II: Tính chia hết trong tập hợp các số tự nhiên (GDPT 2018)</data>
+      <data key="d6">kc_number_divisibility_gcd_lcm_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="number.fraction_operations">
+      <data key="d0">number.fraction_operations</data>
+      <data key="d1">Phân số và bốn phép tính phân số</data>
+      <data key="d2">6</data>
+      <data key="d3">number</data>
+      <data key="d4">Cách thực hiện quy đồng, rút gọn và bốn phép tính cộng, trừ, nhân, chia phân số tối giản.</data>
+      <data key="d5">Toán 6 - Tập 2 - Chương VI: Phân số (GDPT 2018)</data>
+      <data key="d6">kc_number_fraction_operations_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="number.integer_operations">
+      <data key="d0">number.integer_operations</data>
+      <data key="d1">Phép tính với số nguyên và quy tắc dấu ngoặc</data>
+      <data key="d2">6</data>
+      <data key="d3">number</data>
+      <data key="d4">Nắm vững quy tắc dấu trong cộng, trừ, nhân, chia số nguyên và quy tắc đổi dấu khi phá ngoặc.</data>
+      <data key="d5">Toán 6 - Tập 1 - Chương III: Số nguyên (GDPT 2018)</data>
+      <data key="d6">kc_number_integer_operations_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="number.power_rules">
+      <data key="d0">number.power_rules</data>
+      <data key="d1">Lũy thừa với số mũ tự nhiên và các quy tắc tính toán</data>
+      <data key="d2">6</data>
+      <data key="d3">number</data>
+      <data key="d4">Công thức lũy thừa với số mũ tự nhiên và các quy tắc nhân, chia hai lũy thừa cùng cơ số.</data>
+      <data key="d5">Toán 6 - Tập 1 - Chương I: Số tự nhiên (GDPT 2018)</data>
+      <data key="d6">kc_number_power_rules_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="number.rational_numbers">
+      <data key="d0">number.rational_numbers</data>
+      <data key="d1">Số hữu tỉ và các phép tính trong tập hợp số hữu tỉ</data>
+      <data key="d2">7</data>
+      <data key="d3">number</data>
+      <data key="d4">Số hữu tỉ $\mathbb{Q}$, thứ tự thực hiện phép tính, quy tắc chuyển vế và lũy thừa số hữu tỉ.</data>
+      <data key="d5">Toán 7 - Tập 1 - Chương I: Số hữu tỉ (GDPT 2018)</data>
+      <data key="d6">kc_number_rational_numbers_01</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="number.real_numbers_sqrt_intro">
+      <data key="d0">number.real_numbers_sqrt_intro</data>
+      <data key="d1">Số vô tỉ, căn bậc hai số học và tập hợp số thực</data>
+      <data key="d2">7</data>
+      <data key="d3">number</data>
+      <data key="d4">Định nghĩa căn bậc hai số học, số vô tỉ, tập hợp số thực $\mathbb{R}$ và lưu ý về giá trị tuyệt đối.</data>
+      <data key="d5">Toán 7 - Tập 1 - Chương II: Số thực (GDPT 2018)</data>
+      <data key="d6">kc_number_real_numbers_sqrt_intro_01</data>
+      <data key="d7">1</data>
+    </node>
+    <edge source="algebra.algebraic_expressions" target="algebra.single_var_polynomial">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.factoring_common_factor" target="algebra.factoring_polynomials">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.factoring_polynomials" target="algebra.product_and_fractional_eq">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.factoring_polynomials" target="algebra.quadratic_formula">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.factoring_polynomials" target="algebra.rational_expressions">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.identities_cubes" target="algebra.cube_root">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.identities_cubes" target="algebra.factoring_polynomials">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.identities_squares" target="algebra.factoring_polynomials">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.identities_squares" target="algebra.identities_cubes">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.identities_squares" target="algebra.square_root_rules">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_basic" target="algebra.linear_eq_brackets">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_basic" target="functions.linear_function">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_brackets" target="algebra.linear_eq_word_problems">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_brackets" target="algebra.linear_inequality">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_brackets" target="algebra.linear_system_two_vars">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_brackets" target="algebra.product_and_fractional_eq">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_word_problems" target="algebra.linear_system_word_problems">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_eq_word_problems" target="algebra.quadratic_word_problems">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_system_methods" target="algebra.linear_system_word_problems">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.linear_system_two_vars" target="algebra.linear_system_methods">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.multivar_polynomial" target="algebra.factoring_common_factor">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.multivar_polynomial" target="algebra.identities_squares">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.quadratic_formula" target="algebra.quadratic_word_problems">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.quadratic_formula" target="algebra.vieta_formulas">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.ratio_proportion" target="functions.coordinate_plane_intro">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.ratio_proportion" target="geometry.thales_theorem">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.rational_expressions" target="algebra.rational_operations">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.rational_operations" target="algebra.product_and_fractional_eq">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.rational_operations" target="algebra.square_root_transform">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.single_var_polynomial" target="algebra.linear_eq_basic">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.single_var_polynomial" target="algebra.multivar_polynomial">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.square_root_rules" target="algebra.cube_root">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.square_root_rules" target="algebra.square_root_transform">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.square_root_transform" target="algebra.quadratic_formula">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="algebra.vieta_formulas" target="algebra.quadratic_word_problems">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="functions.coordinate_plane_intro" target="functions.linear_function">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="functions.linear_function" target="functions.linear_graph_slope">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="functions.linear_graph_slope" target="algebra.linear_system_two_vars">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="functions.linear_graph_slope" target="functions.quadratic_function">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="functions.quadratic_function" target="algebra.quadratic_formula">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.angles_parallel_lines" target="geometry.thales_theorem">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.angles_parallel_lines" target="geometry.trapezoid_parallelogram">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.angles_parallel_lines" target="geometry.triangle_angle_sum">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.central_inscribed_angles" target="geometry.inscribed_quadrilateral">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.circle_chords_symmetry" target="geometry.central_inscribed_angles">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.circle_chords_symmetry" target="geometry.circle_tangent_positions">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.circle_chords_symmetry" target="geometry.solid_cylinder_cone_sphere">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.inscribed_quadrilateral" target="geometry.regular_polygons_rotation">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.isosceles_equilateral_triangle" target="geometry.circle_chords_symmetry">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.isosceles_equilateral_triangle" target="geometry.triangle_inequality_lines">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.pythagorean_theorem" target="geometry.circle_chords_symmetry">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.pythagorean_theorem" target="geometry.right_triangle_similarity">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.pythagorean_theorem" target="geometry.solid_cylinder_cone_sphere">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.pythagorean_theorem" target="geometry.trig_ratios_acute_angle">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.quadrilaterals_angle_sum" target="geometry.inscribed_quadrilateral">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.quadrilaterals_angle_sum" target="geometry.trapezoid_parallelogram">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.right_triangle_congruence" target="geometry.circle_tangent_positions">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.right_triangle_congruence" target="geometry.pythagorean_theorem">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.right_triangle_congruence" target="geometry.rectangle_rhombus_square">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.right_triangle_similarity" target="geometry.trig_ratios_acute_angle">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.thales_theorem" target="geometry.triangle_midsegment_bisector">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.thales_theorem" target="geometry.triangle_similarity">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.trapezoid_parallelogram" target="geometry.rectangle_rhombus_square">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_angle_sum" target="geometry.central_inscribed_angles">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_angle_sum" target="geometry.quadrilaterals_angle_sum">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_angle_sum" target="geometry.triangle_congruence">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_angle_sum" target="geometry.triangle_inequality_lines">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_congruence" target="geometry.isosceles_equilateral_triangle">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_congruence" target="geometry.right_triangle_congruence">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_congruence" target="geometry.trapezoid_parallelogram">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_congruence" target="geometry.triangle_midsegment_bisector">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_congruence" target="geometry.triangle_similarity">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.triangle_similarity" target="geometry.right_triangle_similarity">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="geometry.trig_ratios_acute_angle" target="geometry.right_triangle_solving">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.divisibility_gcd_lcm" target="algebra.factoring_common_factor">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.fraction_operations" target="algebra.rational_expressions">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.fraction_operations" target="number.rational_numbers">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.integer_operations" target="algebra.linear_eq_brackets">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.integer_operations" target="number.divisibility_gcd_lcm">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.integer_operations" target="number.fraction_operations">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.integer_operations" target="number.power_rules">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.power_rules" target="algebra.single_var_polynomial">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.power_rules" target="functions.quadratic_function">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.power_rules" target="number.rational_numbers">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.rational_numbers" target="algebra.algebraic_expressions">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.rational_numbers" target="algebra.linear_eq_basic">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.rational_numbers" target="algebra.linear_inequality">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.rational_numbers" target="algebra.ratio_proportion">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.rational_numbers" target="number.real_numbers_sqrt_intro">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.real_numbers_sqrt_intro" target="algebra.square_root_rules">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.real_numbers_sqrt_intro" target="geometry.pythagorean_theorem">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+  </graph>
+</graphml>
