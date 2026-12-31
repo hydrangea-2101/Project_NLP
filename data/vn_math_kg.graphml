@@ -166,7 +166,7 @@
       <data key="d2">9</data>
       <data key="d3">algebra</data>
       <data key="d4">Công thức nghiệm phương trình bậc hai dựa vào biệt thức $\Delta = b^2 - 4ac$ hoặc $\Delta' = (b')^2 - ac$.</data>
-      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)</data>
       <data key="d6">kc_algebra_quadratic_formula_01,kc_algebra_quadratic_formula_02</data>
       <data key="d7">2</data>
     </node>
@@ -176,7 +176,7 @@
       <data key="d2">9</data>
       <data key="d3">algebra</data>
       <data key="d4">Các bước giải bài toán thực tế bằng phương trình bậc hai bao gồm lập phương trình, giải phương trình và đối chiếu điều kiện thực tế để chọn nghiệm.</data>
-      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)</data>
       <data key="d6">kc_algebra_quadratic_word_problems_01,kc_algebra_quadratic_word_problems_02</data>
       <data key="d7">2</data>
     </node>
@@ -222,7 +222,7 @@
     </node>
     <node id="algebra.square_root_rules">
       <data key="d0">algebra.square_root_rules</data>
-      <data key="d1">Căn thức bậc hai và hằng đẳng thức sqrt(A^2) = |A|</data>
+      <data key="d1">Căn thức bậc hai và hằng đẳng thức $\sqrt{A^2} = |A|$</data>
       <data key="d2">9</data>
       <data key="d3">algebra</data>
       <data key="d4">Căn thức $\sqrt{A}$ xác định khi $A \geq 0$ và có hằng đẳng thức $\sqrt{A^2} = |A|$.</data>
@@ -246,7 +246,7 @@
       <data key="d2">9</data>
       <data key="d3">algebra</data>
       <data key="d4">Định lý Vi-ét liên hệ giữa nghiệm và hệ số của phương trình bậc hai: $x_1 + x_2 = \frac{-b}{a}$ và $x_1 x_2 = \frac{c}{a}$.</data>
-      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)</data>
       <data key="d6">kc_algebra_vieta_formulas_01,kc_algebra_vieta_formulas_02</data>
       <data key="d7">2</data>
     </node>
@@ -286,7 +286,7 @@
       <data key="d2">9</data>
       <data key="d3">functions</data>
       <data key="d4">Hàm số $y = ax^2$ ($a \neq 0$) có đồ thị là Parabol nhận gốc tọa độ làm đỉnh và trục tung làm trục đối xứng.</data>
-      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)</data>
+      <data key="d5">Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)</data>
       <data key="d6">kc_functions_quadratic_function_01,kc_functions_quadratic_function_02</data>
       <data key="d7">2</data>
     </node>
@@ -402,10 +402,10 @@
     </node>
     <node id="geometry.right_triangle_similarity">
       <data key="d0">geometry.right_triangle_similarity</data>
-      <data key="d1">Định lý đồng dạng tam giác vuông</data>
+      <data key="d1">Các trường hợp đồng dạng của hai tam giác vuông</data>
       <data key="d2">8</data>
       <data key="d3">geometry</data>
-      <data key="d4">Hai tam giác vuông đồng dạng khi có một góc nhọn bằng nhau hoặc tỉ lệ hai cạnh góc vuông bằng nhau.</data>
+      <data key="d4">Hai tam giác vuông đồng dạng nếu có một góc nhọn bằng nhau, hoặc hai cạnh góc vuông tỉ lệ, hoặc cạnh huyền và một cạnh góc vuông tỉ lệ.</data>
       <data key="d5">Toán 8 - Tập 2 - Chương IX: Tam giác đồng dạng (GDPT 2018)</data>
       <data key="d6">kc_geometry_right_triangle_similarity_01,kc_geometry_right_triangle_similarity_02</data>
       <data key="d7">2</data>
@@ -624,6 +624,9 @@
     <edge source="algebra.linear_eq_word_problems" target="algebra.quadratic_word_problems">
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
+    <edge source="algebra.linear_inequality" target="algebra.square_root_rules">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
     <edge source="algebra.linear_system_methods" target="algebra.linear_system_word_problems">
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
@@ -786,6 +789,9 @@
     <edge source="geometry.triangle_congruence" target="geometry.triangle_similarity">
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
+    <edge source="geometry.triangle_inequality_lines" target="geometry.inscribed_quadrilateral">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
     <edge source="geometry.triangle_similarity" target="geometry.right_triangle_similarity">
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
@@ -793,6 +799,9 @@
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
     <edge source="number.divisibility_gcd_lcm" target="algebra.factoring_common_factor">
+      <data key="d8">PREREQUISITE_OF</data>
+    </edge>
+    <edge source="number.divisibility_gcd_lcm" target="number.fraction_operations">
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
     <edge source="number.fraction_operations" target="algebra.rational_expressions">
@@ -804,13 +813,7 @@
     <edge source="number.integer_operations" target="algebra.linear_eq_brackets">
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
-    <edge source="number.integer_operations" target="number.divisibility_gcd_lcm">
-      <data key="d8">PREREQUISITE_OF</data>
-    </edge>
     <edge source="number.integer_operations" target="number.fraction_operations">
-      <data key="d8">PREREQUISITE_OF</data>
-    </edge>
-    <edge source="number.integer_operations" target="number.power_rules">
       <data key="d8">PREREQUISITE_OF</data>
     </edge>
     <edge source="number.power_rules" target="algebra.single_var_polynomial">

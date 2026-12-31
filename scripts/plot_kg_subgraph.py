@@ -19,32 +19,33 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.kg_builder import DEFAULT_KG_PATH, load_kg  # noqa: E402
 
-# Nhánh Đại số tiêu biểu minh họa bài toán "hổng kiến thức tiên quyết" dẫn tới Phương trình bậc hai & Vi-ét
+# Nhánh Đại số liền mạch (không nút Lớp 8-9 nào bị mất cạnh cha trên hình)
 FEATURED_NODES: dict[str, tuple[str, tuple[float, float]]] = {
-    # Lớp 6–7 (tầng dưới / trái)
-    "number.integer_operations": ("Số nguyên &\nquy tắc dấu ngoặc\n(Lớp 6)", (0.0, 0.7)),
-    "number.fraction_operations": ("Phép tính\nphân số\n(Lớp 6)", (1.8, 1.5)),
-    "number.power_rules": ("Quy tắc\nlũy thừa\n(Lớp 6)", (1.8, -0.1)),
-    "number.rational_numbers": ("Số hữu tỉ &\nlũy thừa hữu tỉ\n(Lớp 7)", (3.6, 0.7)),
-    "number.real_numbers_sqrt_intro": ("Căn bậc hai\nsố học\n(Lớp 7)", (5.4, 1.75)),
-    "algebra.single_var_polynomial": ("Đa thức\nmột biến\n(Lớp 7)", (5.4, -0.25)),
-    # Lớp 8 (tầng giữa)
-    "algebra.multivar_polynomial": ("Đa thức\nnhiều biến\n(Lớp 8)", (7.3, -0.25)),
-    "algebra.identities_squares": ("Hằng đẳng thức\nbình phương\n(Lớp 8)", (9.2, 0.65)),
-    "algebra.factoring_polynomials": ("Phân tích đa thức\nthành nhân tử\n(Lớp 8)", (11.1, -0.35)),
-    "algebra.rational_operations": ("Phép tính\nphân thức đại số\n(Lớp 8)", (11.1, 0.85)),
-    # Lớp 9 (tầng đích)
-    "algebra.square_root_rules": ("Căn thức bậc hai\n√(A²) = |A|\n(Lớp 9)", (13.1, 1.75)),
-    "algebra.square_root_transform": ("Biến đổi &\nrút gọn căn thức\n(Lớp 9)", (15.0, 1.05)),
-    "algebra.quadratic_formula": ("Phương trình bậc hai\n& Công thức Δ\n(Lớp 9)", (16.9, 0.35)),
-    "algebra.vieta_formulas": ("Định lý Vi-ét\n& Ứng dụng\n(Lớp 9)", (19.3, 0.35)),
+    # Lớp 6–7 (nền tảng tiên quyết)
+    "number.integer_operations": ("Số nguyên &\nquy tắc dấu ngoặc", (0.0, 1.45)),
+    "number.power_rules": ("Quy tắc\nlũy thừa", (0.0, -0.15)),
+    "number.fraction_operations": ("Phép tính\nphân số", (2.0, 1.45)),
+    "number.rational_numbers": ("Số hữu tỉ &\nlũy thừa hữu tỉ", (4.0, 0.75)),
+    "number.real_numbers_sqrt_intro": ("Căn bậc hai\nsố học", (5.9, 1.75)),
+    "algebra.single_var_polynomial": ("Đa thức\nmột biến", (5.9, -0.25)),
+    # Lớp 8 (trọng tâm 1)
+    "algebra.multivar_polynomial": ("Đa thức\nnhiều biến", (7.9, -0.25)),
+    "algebra.identities_squares": ("Hằng đẳng thức\nbình phương", (9.8, 1.15)),
+    "algebra.factoring_polynomials": ("Phân tích đa thức\nthành nhân tử", (11.7, -0.35)),
+    "algebra.rational_expressions": ("Phân thức đại số\n& rút gọn", (11.7, 0.50)),
+    "algebra.rational_operations": ("Phép tính\nphân thức", (13.6, 0.50)),
+    # Lớp 9 (trọng tâm 2)
+    "algebra.square_root_rules": ("Căn thức bậc hai\n√(A²) = |A|", (15.6, 1.75)),
+    "algebra.square_root_transform": ("Biến đổi &\nrút gọn căn thức", (17.5, 1.05)),
+    "algebra.quadratic_formula": ("Phương trình bậc hai\n& Công thức Δ", (19.5, 0.30)),
+    "algebra.vieta_formulas": ("Định lý Vi-ét\n& Ứng dụng", (21.9, 0.30)),
 }
 
 GRADE_COLORS: dict[int, tuple[str, str]] = {
-    6: ("#E0F2FE", "#0284C7"),  # Sky light / border
-    7: ("#CCFBF1", "#0D9488"),  # Teal light / border
-    8: ("#FEF3C7", "#D97706"),  # Amber light / border
-    9: ("#FCE7F3", "#DB2777"),  # Pink/Rose light / border
+    6: ("#E0F2FE", "#0284C7"),
+    7: ("#CCFBF1", "#0D9488"),
+    8: ("#FEF3C7", "#D97706"),
+    9: ("#FCE7F3", "#DB2777"),
 }
 
 
@@ -53,27 +54,37 @@ def plot_algebra_subgraph(
     out_dir: Path = PROJECT_ROOT / "deliverables" / "figures",
 ) -> tuple[Path, Path]:
     graph = load_kg(kg_path)
-    selected = [n for n in FEATURED_NODES if n in graph]
+    missing = [n for n in FEATURED_NODES if n not in graph]
+    if missing:
+        raise KeyError(f"Các nút trong FEATURED_NODES không tồn tại trong KG: {missing}")
+
+    selected = list(FEATURED_NODES.keys())
     sub: nx.DiGraph = graph.subgraph(selected).copy()
+
+    # Đảm bảo không có nút Lớp 8-9 nào bị cô lập trên hình vẽ
+    orphan_upper = [
+        n for n in selected if int(sub.nodes[n]["grade"]) in (8, 9) and sub.in_degree(n) == 0
+    ]
+    if orphan_upper:
+        raise ValueError(f"Nút Lớp 8–9 bị mất cạnh cha trên subgraph minh họa: {orphan_upper}")
 
     plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Segoe UI"]
     plt.rcParams["axes.unicode_minus"] = False
 
-    fig, ax = plt.subplots(figsize=(15.5, 5.8), dpi=220)
+    fig, ax = plt.subplots(figsize=(17.2, 6.0), dpi=220)
     ax.set_facecolor("#FFFFFF")
     fig.patch.set_facecolor("#FFFFFF")
 
-    # Vẽ nền phân vùng theo khối lớp
     bands = [
-        (-0.85, 6.25, "#F0FDFA", "NỀN TẢNG TIÊN QUYẾT (LỚP 6–7)"),
-        (6.45, 11.95, "#FFFBEB", "TRỌNG TÂM LỚP 8"),
-        (12.15, 20.35, "#FDF2F8", "TRỌNG TÂM LỚP 9"),
+        (-0.90, 6.75, "#F0FDFA", "NỀN TẢNG TIÊN QUYẾT (LỚP 6–7)"),
+        (7.00, 14.50, "#FFFBEB", "TRỌNG TÂM LỚP 8"),
+        (14.75, 22.95, "#FDF2F8", "TRỌNG TÂM LỚP 9"),
     ]
     for x0, x1, color, label in bands:
         rect = mpatches.FancyBboxPatch(
             (x0, -0.95),
             x1 - x0,
-            3.35,
+            3.42,
             boxstyle="round,pad=0.05,rounding_size=0.18",
             facecolor=color,
             edgecolor="#CBD5E1",
@@ -84,7 +95,7 @@ def plot_algebra_subgraph(
         ax.add_patch(rect)
         ax.text(
             (x0 + x1) / 2,
-            2.23,
+            2.28,
             label,
             ha="center",
             va="center",
@@ -96,11 +107,16 @@ def plot_algebra_subgraph(
 
     pos = {n: FEATURED_NODES[n][1] for n in selected}
 
-    # Vẽ cạnh có hướng PREREQUISITE_OF
     for u, v in sub.edges():
         x1, y1 = pos[u]
         x2, y2 = pos[v]
-        rad = 0.08 if abs(y2 - y1) < 0.05 and abs(x2 - x1) > 2.5 else 0.0
+        # Cạnh dài ở làn trên cùng cong nhẹ lên trên để không cắt qua nút lớp 8
+        if u == "number.real_numbers_sqrt_intro" and v == "algebra.square_root_rules":
+            rad = -0.07
+        elif u == "number.fraction_operations" and v == "algebra.rational_expressions":
+            rad = -0.09
+        else:
+            rad = 0.0
         arrow = mpatches.FancyArrowPatch(
             (x1, y1),
             (x2, y2),
@@ -114,12 +130,11 @@ def plot_algebra_subgraph(
         )
         ax.add_patch(arrow)
 
-    # Vẽ nút bo góc chứa nhãn tiếng Việt
     for n in selected:
         x, y = pos[n]
         grade = int(sub.nodes[n]["grade"])
         fill_color, edge_color = GRADE_COLORS[grade]
-        label = FEATURED_NODES[n][0]
+        label = f"{FEATURED_NODES[n][0]}\n(Lớp {grade})"
         is_target = n == "algebra.quadratic_formula"
 
         ax.text(
@@ -128,7 +143,7 @@ def plot_algebra_subgraph(
             label,
             ha="center",
             va="center",
-            fontsize=8.2,
+            fontsize=8.1,
             fontweight="bold" if is_target else "normal",
             color="#0F172A",
             zorder=4,
@@ -140,7 +155,6 @@ def plot_algebra_subgraph(
             ),
         )
 
-    # Chú thích màu theo khối lớp
     legend_handles = [
         mpatches.Patch(facecolor=GRADE_COLORS[6][0], edgecolor=GRADE_COLORS[6][1], label="Lớp 6 (Nền tảng)"),
         mpatches.Patch(facecolor=GRADE_COLORS[7][0], edgecolor=GRADE_COLORS[7][1], label="Lớp 7 (Nền tảng)"),
@@ -163,8 +177,8 @@ def plot_algebra_subgraph(
         color="#0F172A",
         pad=12,
     )
-    ax.set_xlim(-1.05, 20.55)
-    ax.set_ylim(-1.12, 2.52)
+    ax.set_xlim(-1.10, 23.15)
+    ax.set_ylim(-1.12, 2.65)
     ax.axis("off")
 
     out_dir.mkdir(parents=True, exist_ok=True)

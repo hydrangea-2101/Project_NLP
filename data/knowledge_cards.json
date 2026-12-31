@@ -34,7 +34,8 @@
       "summary": "Cách thực hiện quy đồng, rút gọn và bốn phép tính cộng, trừ, nhân, chia phân số tối giản.",
       "curriculum_ref": "Toán 6 - Tập 2 - Chương VI: Phân số (GDPT 2018)",
       "prerequisites": [
-        "number.integer_operations"
+        "number.integer_operations",
+        "number.divisibility_gcd_lcm"
       ],
       "keywords": [
         "phân số",
@@ -55,9 +56,7 @@
       "content": "Lũy thừa bậc $n$ của số $a$ là tích của $n$ thừa số $a$, ký hiệu là $a^n = a \\cdot a \\cdot ... \\cdot a$ ($n$ thừa số $a$, với $n \\in \\mathbb{N}^*$). Khi nhân hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và cộng các số mũ: $a^m \\cdot a^n = a^{m+n}$. Khi chia hai lũy thừa cùng cơ số (với $a \\neq 0$ và $m \\ge n$), ta giữ nguyên cơ số và trừ các số mũ: $a^m : a^n = a^{m-n}$. Quy tắc lũy thừa của lũy thừa được tính bằng cách nhân hai số mũ: $(a^m)^n = a^{m \\cdot n}$. Học sinh cần chú ý phân biệt giữa biểu thức $(-a)^n$ và $-a^n$ để tránh sai sót về dấu.",
       "summary": "Công thức lũy thừa với số mũ tự nhiên và các quy tắc nhân, chia hai lũy thừa cùng cơ số.",
       "curriculum_ref": "Toán 6 - Tập 1 - Chương I: Số tự nhiên (GDPT 2018)",
-      "prerequisites": [
-        "number.integer_operations"
-      ],
+      "prerequisites": [],
       "keywords": [
         "lũy thừa",
         "số mũ tự nhiên",
@@ -77,9 +76,7 @@
       "content": "Cho các số tự nhiên, quan hệ chia hết $a \\vdots b$ (với $b \\neq 0$) nghĩa là tồn tại số tự nhiên $q$ sao cho $a = b \\cdot q$. Ước chung lớn nhất (ƯCLN) của hai hay nhiều số là số lớn nhất trong tập hợp các ước chung của các số đó. Bội chung nhỏ nhất (BCNN) của hai hay nhiều số là số dương nhỏ nhất trong tập hợp các bội chung của các số đó. Để tìm ƯCLN và BCNN, ta phân tích các số ra thừa số nguyên tố rồi chọn ra các thừa số nguyên tố chung (với ƯCLN) hoặc chung và riêng (với BCNN) với số mũ nhỏ nhất hoặc lớn nhất tương ứng. Mối quan hệ quan trọng giữa ƯCLN và BCNN của hai số nguyên dương $a, b \\in \\mathbb{N}^*$ là $\\text{ƯCLN}(a, b) \\cdot \\text{BCNN}(a, b) = a \\cdot b$.",
       "summary": "Khái niệm chia hết, cách tìm ƯCLN, BCNN qua phân tích thừa số nguyên tố và tính chất liên quan.",
       "curriculum_ref": "Toán 6 - Tập 1 - Chương II: Tính chia hết trong tập hợp các số tự nhiên (GDPT 2018)",
-      "prerequisites": [
-        "number.integer_operations"
-      ],
+      "prerequisites": [],
       "keywords": [
         "chia hết",
         "ước chung lớn nhất",
@@ -1462,7 +1459,8 @@
       "curriculum_ref": "Toán 9 - Tập 1 - Chương III: Căn bậc hai và căn bậc ba (GDPT 2018)",
       "prerequisites": [
         "number.real_numbers_sqrt_intro",
-        "algebra.identities_squares"
+        "algebra.identities_squares",
+        "algebra.linear_inequality"
       ],
       "keywords": [
         "căn thức bậc hai",
@@ -1484,7 +1482,8 @@
       "curriculum_ref": "Toán 9 - Tập 1 - Chương III: Căn bậc hai và căn bậc ba (GDPT 2018)",
       "prerequisites": [
         "number.real_numbers_sqrt_intro",
-        "algebra.identities_squares"
+        "algebra.identities_squares",
+        "algebra.linear_inequality"
       ],
       "keywords": [
         "rút gọn căn thức",
@@ -1994,7 +1993,8 @@
       "curriculum_ref": "Toán 9 - Tập 2 - Chương IX: Đường tròn ngoại tiếp và đường tròn nội tiếp (GDPT 2018)",
       "prerequisites": [
         "geometry.central_inscribed_angles",
-        "geometry.quadrilaterals_angle_sum"
+        "geometry.quadrilaterals_angle_sum",
+        "geometry.triangle_inequality_lines"
       ],
       "keywords": [
         "tứ giác nội tiếp",
@@ -2016,7 +2016,8 @@
       "curriculum_ref": "Toán 9 - Tập 2 - Chương IX: Đường tròn ngoại tiếp và đường tròn nội tiếp (GDPT 2018)",
       "prerequisites": [
         "geometry.central_inscribed_angles",
-        "geometry.quadrilaterals_angle_sum"
+        "geometry.quadrilaterals_angle_sum",
+        "geometry.triangle_inequality_lines"
       ],
       "keywords": [
         "ví dụ tứ giác nội tiếp",

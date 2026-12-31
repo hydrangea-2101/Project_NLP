@@ -11,6 +11,7 @@ trong Chương trình Toán THCS (GDPT 2018):
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import sys
 from collections import deque
@@ -27,6 +28,14 @@ from src.schemas import KnowledgeCardDataset, PrerequisiteConcept  # noqa: E402
 DEFAULT_CARDS_PATH = PROJECT_ROOT / "data" / "knowledge_cards.json"
 DEFAULT_KG_PATH = PROJECT_ROOT / "data" / "vn_math_kg.graphml"
 
+CARD_TYPE_PRIORITY: dict[str, int] = {
+    "definition": 0,
+    "theorem": 1,
+    "identity": 2,
+    "formula": 3,
+    "worked_example": 4,
+}
+
 
 def load_knowledge_cards(cards_path: Path = DEFAULT_CARDS_PATH) -> KnowledgeCardDataset:
     """Đọc và xác thực `data/knowledge_cards.json` bằng Pydantic."""
@@ -38,14 +47,17 @@ def build_prerequisite_kg(dataset: KnowledgeCardDataset) -> nx.DiGraph:
     """Xây dựng NetworkX DiGraph (DAG) từ `KnowledgeCardDataset`."""
     graph = nx.DiGraph()
 
-    # Gom nhóm thẻ theo skill_id; ưu tiên thẻ lý thuyết (khác worked_example) làm đại diện nút
     cards_by_skill: dict[str, list] = {}
     for card in dataset.cards:
         cards_by_skill.setdefault(card.skill_id, []).append(card)
 
     for skill_id, cards in sorted(cards_by_skill.items()):
-        primary = next((c for c in cards if c.card_type != "worked_example"), cards[0])
-        chunk_ids = ",".join(c.chunk_id for c in cards)
+        ordered = sorted(
+            cards,
+            key=lambda c: (CARD_TYPE_PRIORITY.get(c.card_type, 99), c.chunk_id),
+        )
+        primary = ordered[0]
+        chunk_ids = ",".join(c.chunk_id for c in ordered)
         graph.add_node(
             skill_id,
             skill_id=skill_id,
@@ -55,10 +67,9 @@ def build_prerequisite_kg(dataset: KnowledgeCardDataset) -> nx.DiGraph:
             summary=primary.summary,
             curriculum_ref=primary.curriculum_ref,
             chunk_ids=chunk_ids,
-            num_cards=len(cards),
+            num_cards=len(ordered),
         )
 
-    # Thêm cạnh có hướng PREREQUISITE_OF (u -> v: u là tiên quyết của v)
     for skill_id, cards in sorted(cards_by_skill.items()):
         prereqs: set[str] = set()
         for c in cards:
@@ -76,17 +87,20 @@ def build_prerequisite_kg(dataset: KnowledgeCardDataset) -> nx.DiGraph:
 
 def validate_kg(graph: nx.DiGraph) -> dict[str, object]:
     """Kiểm chứng tính hợp lệ DAG và logic sư phạm của đồ thị tiên quyết."""
+    if not isinstance(graph, nx.DiGraph):
+        raise ValueError("Đồ thị kiến thức phải là đồ thị có hướng (nx.DiGraph).")
     if graph.number_of_nodes() == 0:
         raise ValueError("Đồ thị kiến thức rỗng.")
 
     if not nx.is_directed_acyclic_graph(graph):
-        cycles = list(nx.simple_cycles(graph))
-        raise ValueError(f"Đồ thị chứa chu trình (vi phạm DAG): {cycles[:3]}")
+        sample_cycles = list(itertools.islice(nx.simple_cycles(graph), 3))
+        raise ValueError(f"Đồ thị chứa chu trình (vi phạm DAG): {sample_cycles}")
 
-    # Kiểm tra không có self-loop và đúng thứ tự khối lớp
+    for n, data in graph.nodes(data=True):
+        if "grade" not in data:
+            raise ValueError(f"Nút '{n}' thiếu thuộc tính bắt buộc 'grade'.")
+
     for u, v, data in graph.edges(data=True):
-        if u == v:
-            raise ValueError(f"Phát hiện tự khuyên (self-loop) tại '{u}'.")
         if data.get("relation") != "PREREQUISITE_OF":
             raise ValueError(f"Cạnh ({u} -> {v}) thiếu nhãn relation='PREREQUISITE_OF'.")
         grade_u = int(graph.nodes[u]["grade"])
@@ -96,7 +110,7 @@ def validate_kg(graph: nx.DiGraph) -> dict[str, object]:
                 f"Vi phạm thứ tự sư phạm: '{u}' (Lớp {grade_u}) -> '{v}' (Lớp {grade_v})."
             )
 
-    # Kiểm tra không có nút Lớp 8–9 bị cô lập (thiếu tiên quyết)
+    # Không có nút Lớp 8–9 bị cô lập (thiếu tiên quyết)
     isolated_upper = [
         n
         for n, d in graph.nodes(data=True)
@@ -105,6 +119,17 @@ def validate_kg(graph: nx.DiGraph) -> dict[str, object]:
     if isolated_upper:
         raise ValueError(
             f"Các kỹ năng Lớp 8–9 không có kiến thức tiên quyết (cô lập): {isolated_upper}"
+        )
+
+    # Không có nút nền tảng Lớp 6–7 bị "ngõ cụt" (out_degree == 0)
+    dead_end_foundation = [
+        n
+        for n, d in graph.nodes(data=True)
+        if int(d["grade"]) in (6, 7) and graph.out_degree(n) == 0
+    ]
+    if dead_end_foundation:
+        raise ValueError(
+            f"Các nút nền tảng Lớp 6–7 không nối lên kỹ năng nào (ngõ cụt): {dead_end_foundation}"
         )
 
     longest_path = nx.dag_longest_path(graph)
@@ -134,8 +159,10 @@ def save_kg(graph: nx.DiGraph, output_path: Path = DEFAULT_KG_PATH) -> Path:
 
 
 def load_kg(kg_path: Path = DEFAULT_KG_PATH) -> nx.DiGraph:
-    """Đọc đồ thị từ tệp GraphML và ép kiểu thuộc tính `grade` về `int`."""
+    """Đọc đồ thị từ tệp GraphML, xác thực có hướng và ép kiểu thuộc tính số nguyên."""
     graph = nx.read_graphml(kg_path)
+    if not isinstance(graph, nx.DiGraph):
+        raise ValueError(f"Tệp '{kg_path}' không phải đồ thị có hướng (DiGraph).")
     for _, data in graph.nodes(data=True):
         if "grade" in data:
             data["grade"] = int(data["grade"])
@@ -144,21 +171,36 @@ def load_kg(kg_path: Path = DEFAULT_KG_PATH) -> nx.DiGraph:
     return graph
 
 
+def get_skill_chunk_ids(graph: nx.DiGraph, skill_id: str) -> list[str]:
+    """Giải mã an toàn danh sách `chunk_id` thuộc một `skill_id` từ thuộc tính GraphML."""
+    normalized = skill_id.strip()
+    if normalized not in graph:
+        return []
+    raw = str(graph.nodes[normalized].get("chunk_ids", "")).strip()
+    if not raw:
+        return []
+    return [cid.strip() for cid in raw.split(",") if cid.strip()]
+
+
 def get_prerequisites_within_hops(
     graph: nx.DiGraph,
     skill_id: str,
     max_hops: int = 2,
+    max_results: int | None = None,
 ) -> list[PrerequisiteConcept]:
-    """Duyệt ngược BFS tìm các kiến thức tiên quyết trong phạm vi `max_hops` bước (1–2 bước).
+    """Duyệt ngược BFS tìm kiến thức tiên quyết trong phạm vi `max_hops` bước (1–2 bước).
 
     Trả về danh sách `PrerequisiteConcept` sắp xếp theo khoảng cách bước (1 bước trước,
     rồi 2 bước) và ưu tiên khối lớp gần nhất trước, không trùng lặp và không gồm chính `skill_id`.
     """
-    if skill_id not in graph or max_hops <= 0:
+    normalized = skill_id.strip()
+    if normalized not in graph or max_hops <= 0:
+        return []
+    if max_results is not None and max_results <= 0:
         return []
 
-    visited: dict[str, int] = {skill_id: 0}
-    queue: deque[tuple[str, int]] = deque([(skill_id, 0)])
+    visited: dict[str, int] = {normalized: 0}
+    queue: deque[tuple[str, int]] = deque([(normalized, 0)])
     discovered: list[tuple[int, int, str]] = []
 
     while queue:
@@ -174,6 +216,9 @@ def get_prerequisites_within_hops(
                 queue.append((prereq, next_dist))
 
     discovered.sort()
+    if max_results is not None:
+        discovered = discovered[:max_results]
+
     results: list[PrerequisiteConcept] = []
     for _, _, pid in discovered:
         node = graph.nodes[pid]
@@ -207,8 +252,8 @@ def main() -> int:
 
     dataset = load_knowledge_cards(args.cards)
     graph = build_prerequisite_kg(dataset)
-    stats = validate_kg(graph)
     save_kg(graph, args.output)
+    stats = validate_kg(graph)
 
     print(f"[THÀNH CÔNG] Đã xây dựng và lưu đồ thị DAG: {args.output}")
     print(json.dumps(stats, ensure_ascii=False, indent=2))
