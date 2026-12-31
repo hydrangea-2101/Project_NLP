@@ -6,14 +6,14 @@ Tệp này ghi lại chi tiết những gì đã hoàn thành, các quyết đ�
 
 ## Trạng Thái Tổng Quan Hiện Tại
 
-- **Cập nhật lần cuối:** `27/12/2026`
-- **Chặng hiện tại:** Đã hoàn thành 100% **Chặng 0** và **Chặng 1** (vượt tiến độ 3 ngày!) — Sẵn sàng bước sang **Chặng 2 (`knowledge_cards.json` & `vn_math_kg.graphml`)**
-- **Thời gian còn lại đến hạn nộp (`23:59 - 14/01/2027`):** 18 ngày
+- **Cập nhật lần cuối:** `31/12/2026`
+- **Chặng hiện tại:** Đã hoàn thành 100% **Chặng 0, Chặng 1 và Chặng 2** (vượt tiến độ 3 ngày!) — Sẵn sàng bước sang **Chặng 3 (Lõi Hybrid Graph-RAG, `turn_graph.py` & Thực nghiệm RAGAS)**
+- **Thời gian còn lại đến hạn nộp (`23:59 - 14/01/2027`):** 14 ngày
 - **Tiến độ 5 sản phẩm bàn giao:**
   - `Literature_Review_DT-08_24001714.pdf`: **Hoàn thành 100%** (đã biên dịch không lỗi trên Overleaf, đủ 28/28 trích dẫn)
   - `ref.bib`: **Hoàn thành 100%** (28/28 DOI/arXiv kiểm chứng sống 100% qua CrossRef/arXiv)
-  - `Technical_Report_DT-08_24001714.pdf`: Chưa bắt đầu (0% — Chương 2 đã có sẵn nội dung từ Chặng 1)
-  - `code_DT-08_24001714.zip`: Đang triển khai (25% — đã có bộ script PRISMA tái lập)
+  - `Technical_Report_DT-08_24001714.pdf`: Đang chuẩn bị (15% — Chương 2 có sẵn từ Chặng 1, đã có hình nhánh đồ thị `deliverables/figures/kg_subgraph.pdf`)
+  - `code_DT-08_24001714.zip`: Đang triển khai (55% — đã xong PRISMA scripts, `src/schemas.py`, `data/knowledge_cards.json`, `src/kg_builder.py`, `data/vn_math_kg.graphml`, 18/18 pytest)
   - `Slides_DT-08_24001714.pdf`: Chưa bắt đầu (0%)
 
 ---
@@ -75,6 +75,24 @@ Tệp này ghi lại chi tiết những gì đã hoàn thành, các quyết đ�
 
 #### 3. Việc cần làm tiếp theo
 - Bắt đầu **Chặng 2**: Xây dựng `src/schemas.py`, `data/knowledge_cards.json` và đồ thị tiên quyết DAG `data/vn_math_kg.graphml`.
+
+---
+
+### Phiên 3 — 31/12/2026: Hoàn thiện toàn bộ Chặng 2 (Pydantic Contracts, 96 Thẻ Tri thức & Đồ thị Tiên quyết DAG)
+
+#### 1. Những việc đã hoàn thành
+- **Commit 1 (`d3734f8`):** Tạo `src/schemas.py` định nghĩa toàn bộ Pydantic Contracts (`KnowledgeCard`, `KnowledgeCardDataset`, `CurriculumRAGInput`, `RetrievedChunk`, `PrerequisiteConcept`, `CurriculumRAGOutput`, `AgentState`), bổ sung `pytest.ini` (`pythonpath = .`) và `tests/test_schemas.py` (**10/10 unit-test vượt qua**).
+- **Commit 2 (`76c0324`):** Tạo `scripts/generate_cards.py` với khung chương trình 56 kỹ năng Toán THCS (GDPT 2018: 16 nền tảng Lớp 6–7 + 20 trọng tâm Lớp 8 + 20 trọng tâm Lớp 9), gọi Gemini API (`gemini-3.5-flash-lite`) Structured Output theo 16 batch có checkpoint/cache tại `.cache/knowledge_cards/` và retry backoff tự động. Xuất và hậu kiểm sạch **`data/knowledge_cards.json`** gồm **96 Thẻ Tri thức Nguyên tử** (`definition`: 12, `formula`: 19, `identity`: 3, `theorem`: 22, `worked_example`: 40; Lớp 6: 4, Lớp 7: 12, Lớp 8: 40, Lớp 9: 40).
+- **Commit 3 (`4347b17`):** Tạo `src/kg_builder.py` → xuất **`data/vn_math_kg.graphml`** (**56 nút kỹ năng, 91 cạnh `PREREQUISITE_OF`, DAG 100% không chu trình, mật độ 0.0295, chuỗi tiên quyết sâu nhất 15 nút**) kèm hàm duyệt BFS tiên quyết 1–2 bước (`get_prerequisites_within_hops`). Tạo `tests/test_kg.py` (tổng **18/18 pytest vượt qua**) và `scripts/plot_kg_subgraph.py` xuất hình minh họa nhánh Đại số (`deliverables/figures/kg_subgraph.pdf` & `.png`).
+
+#### 2. Những điều đã học & kinh nghiệm rút ra
+- **Tách biệt cấu trúc đồ thị và sinh nội dung:** Khóa cứng khung `skill_id`, `grade`, `domain`, `prerequisites` trong blueprint rồi giao Gemini Structured Output sinh nội dung tiếng Việt & ví dụ mẫu giúp đảm bảo 100% toàn vẹn tham chiếu, 0 chu trình và đúng logic sư phạm ngay từ lần chạy đầu.
+- **Hậu kiểm thực tế sau khi sinh LLM:** Kiểm tra mẫu trực tiếp phát hiện 8/96 thẻ bị Gemini bọc backtick quanh công thức (`` `$...$` `` hoặc `` `expr` ``); đã thêm bộ chuẩn hóa regex `_sanitize_text()` vào `scripts/generate_cards.py` và tái xuất từ cache (0 tốn thêm API quota) đạt 0 backtick thừa và 100% dấu `$` cân bằng.
+- **Retry/backoff & Checkpoint:** Gemini API thỉnh thoảng trả `503 UNAVAILABLE` khi cao điểm; cơ chế retry 3 lần kết hợp cache từng batch tại `.cache/knowledge_cards/` giúp hoàn tất trọn vẹn 16 batch chỉ trong ~1 phút 51 giây mà không mất tiến độ.
+- **Kiểm duyệt thị giác biểu đồ:** Xem trực tiếp ảnh PNG sau khi vẽ giúp phát hiện nhanh mũi tên đi cắt sau hộp nút và điều chỉnh tọa độ thành 3 làn thông thoáng, sẵn sàng nhúng vào Báo cáo & Slide.
+
+#### 3. Việc cần làm tiếp theo
+- Bắt đầu **Chặng 3**: Cài đặt `sentence-transformers` (chạy cục bộ trên RTX 3050 4GB), xây dựng `src/retriever_api.py` (BM25 + Dense + RRF + Graph-RAG 1–2 bước), `src/tool.py` (`curriculum_rag_retriever`), `src/turn_graph.py` (LangGraph `StateGraph`), sinh 150 câu truy vấn RAGAS và chạy đối sánh thực nghiệm `data/ragas_eval.json`.
 
 ---
 

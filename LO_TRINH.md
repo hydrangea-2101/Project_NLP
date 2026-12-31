@@ -43,22 +43,18 @@
 
 ---
 
-## Chặng 2: Dữ Liệu Thẻ Tri Thức & Đồ Thị Kiến Thức Tiên Quyết (31/12/2026 – 03/01/2027)
+## Chặng 2: Dữ Liệu Thẻ Tri Thức & Đồ Thị Kiến Thức Tiên Quyết (31/12/2026 – 03/01/2027) — ✅ HOÀN THÀNH (31/12/2026)
 
-- [ ] **Bước 2.1 — Chốt Schema giao ước trung gian (Pydantic):**
-  - Định nghĩa schema chuẩn cho `knowledge_cards.json` tuân thủ **Điều khoản I & II** của Hiến pháp Hệ thống:
-    - Phạm vi: Trọng tâm **Toán Lớp 8 & Lớp 9** (GDPT 2018) + các nút kiến thức nền tảng tiên quyết từ **Lớp 6–7**.
-    - Loại thẻ: Định nghĩa, Định lý, Hằng đẳng thức, Công thức, Ví dụ mẫu.
-    - Mã kỹ năng chuẩn `snake_case` phân cấp `<lĩnh_vực>.<chủ_đề_nhỏ>` (VD: `algebra.linear_eq_brackets`, `geometry.triangle_congruence`).
-    - Công thức Toán dùng chuẩn LaTeX (`$...$`), văn phong tiếng Việt tự nhiên.
-- [ ] **Bước 2.2 — Khởi tạo `data/knowledge_cards.json`:**
-  - Xây dựng pipeline gọi Gemini API có Structured Output (Pydantic) để sinh bộ Thẻ Tri thức Nguyên tử + quan hệ `PREREQUISITE_OF`.
-  - Chạy bộ kiểm chứng hậu kiểm (schema validation, kiểm tra trùng lặp `chunk_id`/`skill_id`, kiểm tra cú pháp LaTeX, kiểm tra độ phủ Toán 8–9 + nền 6–7) và rà soát thủ công 20–30 thẻ đại diện.
-- [ ] **Bước 2.3 — Xây dựng Đồ thị Tiên quyết `data/vn_math_kg.graphml`:**
-  - Dùng `NetworkX` dựng đồ thị có hướng (DAG) từ `knowledge_cards.json` với cạnh `PREREQUISITE_OF`.
-  - Kiểm tra tự động: **không có chu trình (cycle-free DAG)**, không có nút cô lập bất hợp lý, chiều tiên quyết đúng logic sư phạm (Lớp 6–7 → Lớp 8 → Lớp 9).
-  - Tham khảo cấu trúc đồ thị tiên quyết từ Junyi Academy / MOOCCubeX để đối chiếu thuật toán duyệt đồ thị.
-  - Xuất hình minh họa một nhánh đồ thị kiến thức phục vụ Báo cáo & Slide.
+- [x] **Bước 2.1 — Chốt Schema giao ước trung gian (Pydantic):**
+  - Định nghĩa đầy đủ schema trong `src/schemas.py` (`KnowledgeCard`, `KnowledgeCardDataset`, `CurriculumRAGInput`, `RetrievedChunk`, `PrerequisiteConcept`, `CurriculumRAGOutput`, `AgentState`) tuân thủ **Điều khoản I & II** của Hiến pháp Hệ thống và đặc tả `docs/Task.pdf`.
+  - Xác thực tự động bằng `tests/test_schemas.py` (10/10 unit-test vượt qua).
+- [x] **Bước 2.2 — Khởi tạo `data/knowledge_cards.json`:**
+  - Xây dựng `scripts/generate_cards.py` theo khung 56 kỹ năng Toán THCS (GDPT 2018: 16 nền tảng Lớp 6–7 + 20 trọng tâm Lớp 8 + 20 trọng tâm Lớp 9), gọi Gemini `gemini-3.5-flash-lite` Structured Output có checkpoint/cache từng batch tại `.cache/knowledge_cards/` và retry backoff tự động.
+  - Xuất **96 Thẻ Tri thức Nguyên tử** (40 `worked_example`, 22 `theorem`, 19 `formula`, 12 `definition`, 3 `identity`; Lớp 6: 4, Lớp 7: 12, Lớp 8: 40, Lớp 9: 40), hậu kiểm 100% Pydantic, cân bằng LaTeX `$...$` và làm sạch 0 backtick thừa.
+- [x] **Bước 2.3 — Xây dựng Đồ thị Tiên quyết `data/vn_math_kg.graphml`:**
+  - Cài đặt `src/kg_builder.py` dựng đồ thị có hướng NetworkX DAG (`56 nút`, `91 cạnh PREREQUISITE_OF`, mật độ `0.0295`, chuỗi tiên quyết sâu nhất `15 nút`) kèm hàm duyệt BFS tiên quyết 1–2 bước (`get_prerequisites_within_hops`).
+  - Kiểm chứng tự động qua `tests/test_kg.py` (8/8 test vượt qua, tổng **18/18 pytest**): không chu trình, không self-loop, đúng thứ tự sư phạm (`grade(u) <= grade(v)`), 100% kỹ năng Lớp 9 truy vết được về nền tảng Lớp 6–7.
+  - Xuất hình minh họa nhánh đồ thị Đại số (`scripts/plot_kg_subgraph.py` → `deliverables/figures/kg_subgraph.pdf` & `.png`) sẵn sàng cho Báo cáo 6 chương & Slide Beamer.
 
 ---
 
