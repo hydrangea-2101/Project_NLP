@@ -78,7 +78,7 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         domain="number",
         primary_card_type="formula",
         curriculum_ref="Toán 6 - Tập 2 - Chương VI: Phân số (GDPT 2018)",
-        prerequisites=("number.integer_operations",),
+        prerequisites=("number.integer_operations", "number.divisibility_gcd_lcm"),
         include_worked_example=False,
     ),
     SkillSpec(
@@ -88,7 +88,7 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         domain="number",
         primary_card_type="formula",
         curriculum_ref="Toán 6 - Tập 1 - Chương I: Số tự nhiên (GDPT 2018)",
-        prerequisites=("number.integer_operations",),
+        prerequisites=(),
         include_worked_example=False,
     ),
     SkillSpec(
@@ -98,7 +98,7 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         domain="number",
         primary_card_type="definition",
         curriculum_ref="Toán 6 - Tập 1 - Chương II: Tính chia hết trong tập hợp các số tự nhiên (GDPT 2018)",
-        prerequisites=("number.integer_operations",),
+        prerequisites=(),
         include_worked_example=False,
     ),
     SkillSpec(
@@ -467,7 +467,11 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         domain="algebra",
         primary_card_type="identity",
         curriculum_ref="Toán 9 - Tập 1 - Chương III: Căn bậc hai và căn bậc ba (GDPT 2018)",
-        prerequisites=("number.real_numbers_sqrt_intro", "algebra.identities_squares"),
+        prerequisites=(
+            "number.real_numbers_sqrt_intro",
+            "algebra.identities_squares",
+            "algebra.linear_inequality",
+        ),
     ),
     SkillSpec(
         skill_id="algebra.square_root_transform",
@@ -493,7 +497,7 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         grade=9,
         domain="functions",
         primary_card_type="definition",
-        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
         prerequisites=("functions.linear_graph_slope", "number.power_rules"),
     ),
     SkillSpec(
@@ -502,7 +506,7 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         grade=9,
         domain="algebra",
         primary_card_type="formula",
-        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
         prerequisites=(
             "algebra.square_root_transform",
             "algebra.factoring_polynomials",
@@ -515,7 +519,7 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         grade=9,
         domain="algebra",
         primary_card_type="theorem",
-        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
         prerequisites=("algebra.quadratic_formula",),
     ),
     SkillSpec(
@@ -524,7 +528,7 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         grade=9,
         domain="algebra",
         primary_card_type="formula",
-        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+        curriculum_ref="Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
         prerequisites=(
             "algebra.quadratic_formula",
             "algebra.vieta_formulas",
@@ -583,7 +587,11 @@ CURRICULUM_BLUEPRINT: list[SkillSpec] = [
         domain="geometry",
         primary_card_type="theorem",
         curriculum_ref="Toán 9 - Tập 2 - Chương IX: Đường tròn ngoại tiếp và đường tròn nội tiếp (GDPT 2018)",
-        prerequisites=("geometry.central_inscribed_angles", "geometry.quadrilaterals_angle_sum"),
+        prerequisites=(
+            "geometry.central_inscribed_angles",
+            "geometry.quadrilaterals_angle_sum",
+            "geometry.triangle_inequality_lines",
+        ),
     ),
     SkillSpec(
         skill_id="geometry.regular_polygons_rotation",
@@ -789,12 +797,39 @@ def generate_batch_with_cache(
     raise RuntimeError(f"Không thể sinh Batch {batch_idx:02d} sau {max_retries} lần thử: {last_error}")
 
 
+VIETNAMESE_DIACRITICS_RE = re.compile(
+    r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ"
+    r"ÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]"
+)
+LATEX_INLINE_RE = re.compile(r"\$([^$]+)\$")
+LATEX_TEXT_CMD_RE = re.compile(r"\\text\{[^{}]*\}")
+PLAIN_SQRT_RE = re.compile(r"\bsqrt\s*\(", re.IGNORECASE)
+
+
 def post_validate_dataset(dataset: KnowledgeCardDataset) -> dict[str, object]:
     """Bộ hậu kiểm tự động toàn bộ bộ dữ liệu `knowledge_cards.json`."""
     cards = dataset.cards
     chunk_ids = [c.chunk_id for c in cards]
     if len(chunk_ids) != len(set(chunk_ids)):
         raise ValueError("Phát hiện chunk_id bị trùng lặp!")
+
+    # Kiểm tra chất lượng LaTeX và ngôn ngữ (Hiến pháp Điều khoản I)
+    for c in cards:
+        for kw in c.keywords:
+            if kw.strip().lower() == "worked example":
+                raise ValueError(f"Thẻ '{c.chunk_id}' chứa từ khóa tiếng Anh 'worked example'.")
+        for field_name, text in (("title", c.title), ("summary", c.summary), ("content", c.content)):
+            for expr in LATEX_INLINE_RE.findall(text):
+                stripped_expr = LATEX_TEXT_CMD_RE.sub("", expr)
+                if VIETNAMESE_DIACRITICS_RE.search(stripped_expr):
+                    raise ValueError(
+                        f"Thẻ '{c.chunk_id}' ({field_name}) chứa tiếng Việt có dấu trần trong math mode: '${expr}$'"
+                    )
+            outside_math = LATEX_INLINE_RE.sub("", text)
+            if PLAIN_SQRT_RE.search(outside_math):
+                raise ValueError(
+                    f"Thẻ '{c.chunk_id}' ({field_name}) chứa plain-text 'sqrt(' ngoài LaTeX."
+                )
 
     skill_grades: dict[str, int] = {}
     skill_prereqs: dict[str, set[str]] = {}

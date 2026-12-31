@@ -74,7 +74,7 @@
       "grade": 6,
       "domain": "number",
       "card_type": "definition",
-      "content": "Cho các số tự nhiên, quan hệ chia hết $a \\vdots b$ nghĩa là tồn tại số tự nhiên $q$ sao cho $a = b \\cdot q$. Ước chung lớn nhất (ƯCLN) của hai hay nhiều số là số lớn nhất trong tập hợp các ước chung của các số đó. Bội chung nhỏ nhất (BCNN) của hai hay nhiều số là số dương nhỏ nhất trong tập hợp các bội chung của các số đó. Để tìm ƯCLN và BCNN, ta phân tích các số ra thừa số nguyên tố rồi chọn ra các thừa số nguyên tố chung (với ƯCLN) hoặc chung và riêng (với BCNN) với số mũ nhỏ nhất hoặc lớn nhất tương ứng. Mối quan hệ quan trọng giữa ƯCLN và BCNN của hai số $a, b$ là $\\text{ƯCLN}(a, b) \\cdot \\text{BCNN}(a, b) = a \\cdot b$.",
+      "content": "Cho các số tự nhiên, quan hệ chia hết $a \\vdots b$ (với $b \\neq 0$) nghĩa là tồn tại số tự nhiên $q$ sao cho $a = b \\cdot q$. Ước chung lớn nhất (ƯCLN) của hai hay nhiều số là số lớn nhất trong tập hợp các ước chung của các số đó. Bội chung nhỏ nhất (BCNN) của hai hay nhiều số là số dương nhỏ nhất trong tập hợp các bội chung của các số đó. Để tìm ƯCLN và BCNN, ta phân tích các số ra thừa số nguyên tố rồi chọn ra các thừa số nguyên tố chung (với ƯCLN) hoặc chung và riêng (với BCNN) với số mũ nhỏ nhất hoặc lớn nhất tương ứng. Mối quan hệ quan trọng giữa ƯCLN và BCNN của hai số nguyên dương $a, b \\in \\mathbb{N}^*$ là $\\text{ƯCLN}(a, b) \\cdot \\text{BCNN}(a, b) = a \\cdot b$.",
       "summary": "Khái niệm chia hết, cách tìm ƯCLN, BCNN qua phân tích thừa số nguyên tố và tính chất liên quan.",
       "curriculum_ref": "Toán 6 - Tập 1 - Chương II: Tính chia hết trong tập hợp các số tự nhiên (GDPT 2018)",
       "prerequisites": [
@@ -141,7 +141,7 @@
       "grade": 7,
       "domain": "algebra",
       "card_type": "theorem",
-      "content": "Tỉ lệ thức là đẳng thức của hai tỉ số $\\frac{a}{b} = \\frac{c}{d}$ (còn viết là $a:b = c:d$). Tính chất cơ bản của tỉ lệ thức khẳng định rằng nếu $\\frac{a}{b} = \\frac{c}{d}$ thì $ad = bc$, và ngược lại. Từ tỉ lệ thức ban đầu, ta có thể suy ra các tỉ lệ thức mới bằng cách hoán vị ngoại tỉ hoặc trung tỉ. Tính chất dãy tỉ số bằng nhau mở rộng cho ta $\\frac{a}{b} = \\frac{c}{d} = \\frac{a+c}{b+d} = \\frac{a-c}{b-d}$ với giả thiết các mẫu số khác nhau và tổng/hiệu mẫu khác không. Lưu ý học sinh thường nhầm lẫn khi áp dụng tính chất đổi dấu hoặc biến đổi sai vị trí của tử và mẫu.",
+      "content": "Tỉ lệ thức là đẳng thức của hai tỉ số $\\frac{a}{b} = \\frac{c}{d}$ ($b \\neq 0, d \\neq 0$) (còn viết là $a:b = c:d$). Tính chất cơ bản của tỉ lệ thức khẳng định rằng nếu $\\frac{a}{b} = \\frac{c}{d}$ thì $ad = bc$, và ngược lại. Từ tỉ lệ thức ban đầu, ta có thể suy ra các tỉ lệ thức mới bằng cách hoán vị ngoại tỉ hoặc trung tỉ. Tính chất dãy tỉ số bằng nhau mở rộng cho ta $\\frac{a}{b} = \\frac{c}{d} = \\frac{a+c}{b+d} = \\frac{a-c}{b-d}$ với giả thiết các tỉ số đều có nghĩa ($b + d \\neq 0$ và $b - d \\neq 0$). Lưu ý học sinh thường nhầm lẫn khi áp dụng tính chất đổi dấu hoặc biến đổi sai vị trí của tử và mẫu.",
       "summary": "Tỉ lệ thức $\\frac{a}{b} = \\frac{c}{d}$ có tính chất $ad = bc$ và mở rộng thành tính chất dãy tỉ số bằng nhau.",
       "curriculum_ref": "Toán 7 - Tập 2 - Chương VI: Tỉ lệ thức và đại lượng tỉ lệ (GDPT 2018)",
       "prerequisites": [
@@ -245,7 +245,7 @@
       "grade": 7,
       "domain": "geometry",
       "card_type": "theorem",
-      "content": "Tổng số đo ba góc của một bất kỳ tam giác nào luôn bằng $180^\\circ$. Cụ thể trong tam giác ABC, ta có hệ thức $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$. Góc ngoài của một tam giác là góc kề bù với một góc của tam giác đó, và số đo của góc ngoài bằng tổng số đo của hai góc trong không kề với nó. Định lý này rất quan trọng để tính toán số đo các gócchưa biết trong hình học phẳng. Học sinh cần chú ý phân biệt góc trong và góc ngoài để tránh áp dụng sai tính chất góc ngoài.",
+      "content": "Tổng số đo ba góc của một tam giác bất kỳ luôn bằng $180^\\circ$. Cụ thể trong tam giác ABC, ta có hệ thức $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$. Góc ngoài của một tam giác là góc kề bù với một góc của tam giác đó, và số đo của góc ngoài bằng tổng số đo của hai góc trong không kề với nó. Định lý này rất quan trọng để tính toán số đo các góc chưa biết trong hình học phẳng. Học sinh cần chú ý phân biệt góc trong và góc ngoài để tránh áp dụng sai tính chất góc ngoài.",
       "summary": "Tổng ba góc trong một tam giác bằng $180^\\circ$, và số đo góc ngoài bằng tổng hai góc trong không kề với nó.",
       "curriculum_ref": "Toán 7 - Tập 1 - Chương IV: Tam giác bằng nhau (GDPT 2018)",
       "prerequisites": [
@@ -288,7 +288,7 @@
       "grade": 7,
       "domain": "geometry",
       "card_type": "theorem",
-      "content": "Tam giác vuông là tam giác có một góc vuông, do đó ngoài các trường hợp bằng nhau chung, tam giác vuông còn có các dấu hiệu nhận biết riêng biệt rất hữu ích. Hai trường hợp bằng nhau đặc biệt của tam giác vuông gồm: trường hợp hai cạnh góc vuông bằng nhau (áp dụng tương tự trường hợp c.g.c); trường hợp cạnh huyền và một góc nhọn bằng nhau; và trường hợp cạnh huyền và một cạnh góc vuông bằng nhau. Khi áp dụng, học sinh cần xác định rõ cạnh huyền là cạnh đối diện với góc vuông và không được nhầm lẫn các cạnh góc vuông. Những tính chất này giúp giải nhanh các bài toán chứng minh hình học.",
+      "content": "Tam giác vuông là tam giác có một góc vuông, do đó ngoài các trường hợp bằng nhau chung, tam giác vuông còn có các dấu hiệu nhận biết riêng biệt rất hữu ích. Ba trường hợp bằng nhau đặc biệt của tam giác vuông gồm: trường hợp hai cạnh góc vuông bằng nhau (áp dụng tương tự trường hợp c.g.c); trường hợp cạnh huyền và một góc nhọn bằng nhau; và trường hợp cạnh huyền và một cạnh góc vuông bằng nhau. Khi áp dụng, học sinh cần xác định rõ cạnh huyền là cạnh đối diện với góc vuông và không được nhầm lẫn các cạnh góc vuông. Những tính chất này giúp giải nhanh các bài toán chứng minh hình học.",
       "summary": "Tam giác vuông có các trường hợp bằng nhau đặc biệt như: hai cạnh góc vuông, cạnh huyền - góc nhọn, và cạnh huyền - cạnh góc vuông.",
       "curriculum_ref": "Toán 7 - Tập 1 - Chương IV: Tam giác bằng nhau (GDPT 2018)",
       "prerequisites": [
@@ -441,7 +441,7 @@
       "grade": 8,
       "domain": "algebra",
       "card_type": "identity",
-      "content": "Các hằng đẳng thức về bậc ba thường gặp trong chương trình Toán 8 bao gồm: lập phương của một tổng $(A+B)^3 = A^3 + 3A^2B + 3AB^2 + B^3$, lập phương của một hiệu $(A-B)^3 = A^3 - 3A^2B + 3AB^2 - B^3$, tổng hai lập phương $A^3 + B^3 = (A+B)(A^2 - AB + B^2)$, và hiệu hai lập phương $A^3 - B^3 = (A-B)(A^2 + AB + B^2)$. Lưu ý quan trọng khi học sinh áp dụng công thức tổng và hiệu hai lập phương là ở nhị thức thứ hai không có hệ số $2$ ở số hạng tích (không phải là bình phương thiếu). Học sinh hay nhầm lẫn dấu ở các hệ số trong lập phương của một hiệu và bình phương thiếu trong tổng/hiệu hai lập phương.",
+      "content": "Các hằng đẳng thức bậc ba thường gặp trong chương trình Toán 8 bao gồm: lập phương của một tổng $(A+B)^3 = A^3 + 3A^2B + 3AB^2 + B^3$, lập phương của một hiệu $(A-B)^3 = A^3 - 3A^2B + 3AB^2 - B^3$, tổng hai lập phương $A^3 + B^3 = (A+B)(A^2 - AB + B^2)$, và hiệu hai lập phương $A^3 - B^3 = (A-B)(A^2 + AB + B^2)$. Lưu ý quan trọng khi áp dụng công thức tổng và hiệu hai lập phương là nhân tử thứ hai (tam thức $A^2 - AB + B^2$ hoặc $A^2 + AB + B^2$, gọi là bình phương thiếu của một hiệu/tổng) không có hệ số $2$ ở số hạng tích $AB$, tránh nhầm lẫn với bình phương của một hiệu hoặc một tổng.",
       "summary": "Các hằng đẳng thức bậc ba gồm lập phương của tổng/hiệu $(A \\pm B)^3 = A^3 \\pm 3A^2B + 3AB^2 \\pm B^3$ và tổng/hiệu hai lập phương $A^3 \\pm B^3 = (A \\pm B)(A^2 \\mp AB + B^2)$.",
       "curriculum_ref": "Toán 8 - Tập 1 - Chương II: Hằng đẳng thức đáng nhớ và ứng dụng (GDPT 2018)",
       "prerequisites": [
@@ -619,7 +619,7 @@
       "grade": 8,
       "domain": "algebra",
       "card_type": "formula",
-      "content": "Phép cộng và trừ phân thức thực hiện theo quy tắc cùng mẫu thức giữ nguyên tử cộng trừ nhau; khác mẫu thức phải quy đồng mẫu thức rồi cộng trừ tử. Phép nhân phân thức thực hiện bằng cách nhân các tử thức với nhau và các mẫu thức với nhau: $\\frac{A}{B} \\cdot \\frac{C}{D} = \\frac{A \\cdot C}{B \\cdot D}$. Phép chia phân thức nhân với phân thức nghịch đảo: $\\frac{A}{B} : \\frac{C}{D} = \\frac{A}{B} \\cdot \\frac{D}{C}$ với $C \\neq 0$. Lưu ý luôn rút gọn kết quả cuối cùng và tìm mẫu thức chung tối giản khi quy đồng.",
+      "content": "Phép cộng và trừ phân thức cùng mẫu thức thực hiện theo quy tắc giữ nguyên mẫu thức, cộng hoặc trừ các tử thức với nhau; khác mẫu thức phải quy đồng mẫu thức rồi mới cộng trừ tử thức. Phép nhân phân thức thực hiện bằng cách nhân các tử thức với nhau và các mẫu thức với nhau: $\\frac{A}{B} \\cdot \\frac{C}{D} = \\frac{A \\cdot C}{B \\cdot D}$ (với $B \\neq 0, D \\neq 0$). Phép chia phân thức nhân với phân thức nghịch đảo: $\\frac{A}{B} : \\frac{C}{D} = \\frac{A}{B} \\cdot \\frac{D}{C}$ (với $B \\neq 0, C \\neq 0, D \\neq 0$). Lưu ý luôn tìm mẫu thức chung tối giản khi quy đồng và rút gọn kết quả cuối cùng.",
       "summary": "Tổng hợp các công thức cộng, trừ, nhân, chia phân thức đại số và quy tắc quy đồng mẫu thức.",
       "curriculum_ref": "Toán 8 - Tập 2 - Chương VI: Phân thức đại số (GDPT 2018)",
       "prerequisites": [
@@ -830,7 +830,7 @@
         "bài tập hàm số bậc nhất",
         "thay giá trị",
         "giải phương trình",
-        "worked example"
+        "ví dụ hàm số bậc nhất"
       ]
     },
     {
@@ -840,7 +840,7 @@
       "grade": 8,
       "domain": "functions",
       "card_type": "theorem",
-      "content": "Đồ thị của hàm số bậc nhất $y = ax + b$ ($a \\neq 0$) là một đường thẳng cắt trục tung tại điểm có tung độ bằng $b$ và song song hoặc cắt trục hoành. Hệ số $a$ được gọi là hệ số góc của đường thẳng. Khi $a > 0$, góc tạo bởi đường thẳng và chiều dương của trục $Ox$ là góc nhọn và hàm số đồng biến. Khi $a < 0$, góc đó là góc tù và hàm số nghịch biến. Hai đường thẳng $y = a_1x + b_1$ và $y = a_2x + b_2$ song song với nhau khi và chỉ khi $a_1 = a_2$ và $b_1 \\neq b_2$.",
+      "content": "Đồ thị của hàm số bậc nhất $y = ax + b$ ($a \\neq 0$) là một đường thẳng cắt trục tung tại điểm $(0; b)$ và luôn cắt trục hoành tại điểm $(-\\frac{b}{a}; 0)$. Hệ số $a$ gọi là hệ số góc của đường thẳng: khi $a > 0$, góc tạo bởi đường thẳng với chiều dương trục $Ox$ là góc nhọn và hàm số đồng biến; khi $a < 0$, góc đó là góc tù và hàm số nghịch biến. Hai đường thẳng $y = a_1x + b_1$ và $y = a_2x + b_2$ ($a_1, a_2 \\neq 0$) song song khi $a_1 = a_2, b_1 \\neq b_2$; trùng nhau khi $a_1 = a_2, b_1 = b_2$; và cắt nhau khi $a_1 \\neq a_2$.",
       "summary": "Đồ thị $y = ax + b$ là đường thẳng có hệ số góc $a$, quyết định tính đồng biến, nghịch biến và vị trí tương đối.",
       "curriculum_ref": "Toán 8 - Tập 2 - Chương VII: Phương trình bậc nhất và hàm số bậc nhất (GDPT 2018)",
       "prerequisites": [
@@ -872,7 +872,7 @@
         "giao điểm trục hoành",
         "giao điểm trục tung",
         "hệ số góc",
-        "worked example"
+        "ví dụ đồ thị hàm số bậc nhất"
       ]
     },
     {
@@ -916,7 +916,7 @@
         "ví dụ Pythagore",
         "cạnh huyền tam giác vuông",
         "căn bậc hai",
-        "worked example"
+        "bài tập tam giác vuông"
       ]
     },
     {
@@ -1189,12 +1189,12 @@
     {
       "chunk_id": "kc_geometry_right_triangle_similarity_01",
       "skill_id": "geometry.right_triangle_similarity",
-      "title": "Định lý đồng dạng tam giác vuông",
+      "title": "Các trường hợp đồng dạng của hai tam giác vuông",
       "grade": 8,
       "domain": "geometry",
       "card_type": "theorem",
-      "content": "Hai tam giác vuông đồng dạng với nhau nếu tam giác vuông này có một góc nhọn bằng một góc nhọn của tam giác vuông kia, hoặc có tỉ lệ hai cặp cạnh góc vuông tương ứng bằng nhau. Đặc biệt, nếu một đường thẳng cắt hai cạnh của tam giác và tạo ra một tam giác mới đồng dạng với tam giác đã cho, ta có thể áp dụng các tỉ số lượng giác. Lưu ý học sinh thường nhầm lẫn giữa tỉ số cạnh huyền và cạnh góc vuông khi viết tỉ lệ đồng dạng. Tỉ số chu vi của hai tam giác đồng dạng bằng tỉ số đồng dạng, còn tỉ số diện tích bằng bình phương tỉ số đồng dạng đó.",
-      "summary": "Hai tam giác vuông đồng dạng khi có một góc nhọn bằng nhau hoặc tỉ lệ hai cạnh góc vuông bằng nhau.",
+      "content": "Hai tam giác vuông đồng dạng với nhau nếu thỏa mãn một trong ba dấu hiệu: có một góc nhọn của tam giác này bằng một góc nhọn của tam giác kia; hoặc có tỉ lệ hai cạnh góc vuông tương ứng bằng nhau; hoặc có cạnh huyền và một cạnh góc vuông của tam giác này tỉ lệ với cạnh huyền và một cạnh góc vuông của tam giác kia. Khi hai tam giác đồng dạng theo tỉ số $k$, tỉ số hai đường cao tương ứng và tỉ số chu vi đều bằng $k$, còn tỉ số diện tích bằng $k^2$. Lưu ý học sinh cần viết đúng thứ tự đỉnh tương ứng để không nhầm giữa cạnh huyền và cạnh góc vuông.",
+      "summary": "Hai tam giác vuông đồng dạng nếu có một góc nhọn bằng nhau, hoặc hai cạnh góc vuông tỉ lệ, hoặc cạnh huyền và một cạnh góc vuông tỉ lệ.",
       "curriculum_ref": "Toán 8 - Tập 2 - Chương IX: Tam giác đồng dạng (GDPT 2018)",
       "prerequisites": [
         "geometry.triangle_similarity",
@@ -1347,7 +1347,7 @@
       "grade": 9,
       "domain": "algebra",
       "card_type": "worked_example",
-      "content": "Đề bài: Tổng số tuổi của hai bố con hiện nay là $48$ tuổi. Sau $4$ năm nữa, tuổi của bố gấp $3$ lần tuổi của con. Tính tuổi của mỗi người hiện nay. Lời giải: Bước 1, gọi tuổi của bố hiện nay là $x$ và tuổi của con hiện nay là $y$ (với điều kiện $x > y > 4$, $x, y \\in \\mathbb{N}^*$). Hiện nay tổng số tuổi là $48$ nên ta có phương trình thứ nhất: $x + y = 48$. Sau $4$ năm nữa, tuổi bố là $x + 4$ và tuổi con là $y + 4$. Theo đề bài ta có phương trình thứ hai: $x + 4 = 3(y + 4)$. Ta được hệ phương trình: $\\begin{cases} x + y = 48 \\\\ x + 4 = 3(y + 4) \\end{cases}$. Rút gọn phương trình thứ hai thành $x - 3y = 8$. Trừ vế với vế của hai phương trình ta được $4y = 40$, suy ra $y = 10$. Thay vào phương trình đầu ta tính được $x = 38$. Bước 2, nghiệm $(38; 10)$ thỏa mãn điều kiện xác định. Bước 3, kết luận: Hiện nay bố $38$ tuổi và con $10$ tuổi.",
+      "content": "Đề bài: Tổng số tuổi của hai bố con hiện nay là $48$ tuổi. Sau $4$ năm nữa, tuổi của bố gấp $3$ lần tuổi của con. Tính tuổi của mỗi người hiện nay. Lời giải: Bước 1, gọi tuổi của bố hiện nay là $x$ và tuổi của con hiện nay là $y$ (với điều kiện $x > y > 0$, $x, y \\in \\mathbb{N}^*$). Hiện nay tổng số tuổi là $48$ nên ta có phương trình thứ nhất: $x + y = 48$. Sau $4$ năm nữa, tuổi bố là $x + 4$ và tuổi con là $y + 4$. Theo đề bài ta có phương trình thứ hai: $x + 4 = 3(y + 4)$. Ta được hệ phương trình: $\\begin{cases} x + y = 48 \\\\ x + 4 = 3(y + 4) \\end{cases}$. Rút gọn phương trình thứ hai thành $x - 3y = 8$. Trừ vế với vế của hai phương trình ta được $4y = 40$, suy ra $y = 10$. Thay vào phương trình đầu ta tính được $x = 38$. Bước 2, nghiệm $(38; 10)$ thỏa mãn điều kiện xác định. Bước 3, kết luận: Hiện nay bố $38$ tuổi và con $10$ tuổi.",
       "summary": "Bài toán mẫu tìm tuổi bố và con hiện nay bằng cách lập và giải hệ phương trình bậc nhất hai ẩn.",
       "curriculum_ref": "Toán 9 - Tập 1 - Chương I: Phương trình và hệ hai phương trình bậc nhất hai ẩn (GDPT 2018)",
       "prerequisites": [
@@ -1453,7 +1453,7 @@
     {
       "chunk_id": "kc_algebra_square_root_rules_01",
       "skill_id": "algebra.square_root_rules",
-      "title": "Căn thức bậc hai và hằng đẳng thức sqrt(A^2) = |A|",
+      "title": "Căn thức bậc hai và hằng đẳng thức $\\sqrt{A^2} = |A|$",
       "grade": 9,
       "domain": "algebra",
       "card_type": "identity",
@@ -1501,7 +1501,7 @@
       "grade": 9,
       "domain": "algebra",
       "card_type": "formula",
-      "content": "Với các số $a, b$ thỏa mãn điều kiện phép tính, ta có định lý khai phương một tích $\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}$ (với $a \\geq 0, b \\geq 0$) và khai phương một thương $\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$ (với $a \\geq 0, b > 0$). Phép đưa thừa số ra ngoài dấu căn cho ta $\\sqrt{a^2 b} = a\\sqrt{b}$ với $a \\geq 0, b \\geq 0$. Phép trục căn thức ở mẫu giúp khử căn ở mẫu số, ví dụ $\\frac{c}{\\sqrt{a}} = \\frac{c\\sqrt{a}}{a}$ (với $a > 0$) hoặc nhân với biểu thức liên lượng. Lưu ý học sinh thường quên đặt điều kiện cho các biến hoặc áp dụng sai công thức khi tích âm.",
+      "content": "Với các biểu thức thỏa mãn điều kiện xác định, ta có quy tắc khai phương một tích $\\sqrt{A \\cdot B} = \\sqrt{A} \\cdot \\sqrt{B}$ (với $A \\geq 0, B \\geq 0$) và khai phương một thương $\\sqrt{\\frac{A}{B}} = \\frac{\\sqrt{A}}{\\sqrt{B}}$ (với $A \\geq 0, B > 0$). Phép đưa thừa số ra ngoài dấu căn cho ta $\\sqrt{A^2 B} = |A|\\sqrt{B}$ với $B \\geq 0$. Phép trục căn thức ở mẫu giúp khử căn ở mẫu số, ví dụ $\\frac{C}{\\sqrt{A}} = \\frac{C\\sqrt{A}}{A}$ (với $A > 0$) hoặc nhân cả tử và mẫu với biểu thức liên hợp. Lưu ý học sinh thường quên đặt điều kiện xác định cho biến hoặc bỏ mất dấu giá trị tuyệt đối khi đưa thừa số ra ngoài dấu căn.",
       "summary": "Các công thức khai phương tích thương, đưa thừa số và trục căn thức ở mẫu.",
       "curriculum_ref": "Toán 9 - Tập 1 - Chương III: Căn bậc hai và căn bậc ba (GDPT 2018)",
       "prerequisites": [
@@ -1591,7 +1591,7 @@
       "card_type": "definition",
       "content": "Hàm số bậc hai có dạng $y = ax^2$ với hệ số $a \\neq 0$ xác định với mọi số thực $x$. Tính chất biến thiên: Nếu $a > 0$ thì hàm số đồng biến khi $x > 0$ và nghịch biến khi $x < 0$, giá trị nhỏ nhất của hàm số là $y = 0$ tại $x = 0$; Nếu $a < 0$ thì hàm số đồng biến khi $x < 0$ và nghịch biến khi $x > 0$, giá trị lớn nhất của hàm số là $y = 0$ tại $x = 0$. Đồ thị của hàm số này là một đường cong gọi là Parabol đỉnh gốc tọa độ $O(0;0)$, nhận trục tung làm trục đối xứng. Học sinh thường hay quên điều kiện $a \\neq 0$ và vẽ nhầm chiều bề lõm của Parabol khi hệ số âm.",
       "summary": "Hàm số $y = ax^2$ ($a \\neq 0$) có đồ thị là Parabol nhận gốc tọa độ làm đỉnh và trục tung làm trục đối xứng.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "functions.linear_graph_slope",
         "number.power_rules"
@@ -1614,7 +1614,7 @@
       "card_type": "worked_example",
       "content": "Cho hàm số bậc hai $y = -2x^2$. Hãy lập bảng giá trị và vẽ đồ thị của hàm số này trên mặt phẳng tọa độ. Lời giải: Ta lập bảng giá trị cho 5 điểm đặc biệt gồm $x = -2, -1, 0, 1, 2$, ta tính được các giá trị tương ứng của $y$ là $-8, -2, 0, -2, -8$. Các điểm thuộc đồ thị gồm $(-2; -8)$, $(-1; -2)$, $(0; 0)$, $(1; -2)$, $(2; -8)$. Vì hệ số $a = -2 < 0$, đồ thị là một Parabol có đỉnh $O(0;0)$ nằm phía dưới trục hoành, bề lõm hướng xuống dưới và nhận trục $Oy$ làm trục đối xứng. Ta vẽ đường cong đi qua các điểm đã xác định để hoàn thiện đồ thị.",
       "summary": "Ví dụ cách lập bảng giá trị và vẽ đồ thị hàm số $y = -2x^2$ có bề lõm hướng xuống dưới.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "functions.linear_graph_slope",
         "number.power_rules"
@@ -1635,7 +1635,7 @@
       "card_type": "formula",
       "content": "Cho phương trình bậc hai một ẩn $ax^2 + bx + c = 0$ với $a \\neq 0$. Biệt thức Delta được tính bằng công thức $\\Delta = b^2 - 4ac$. Nếu $\\Delta > 0$ thì phương trình có hai nghiệm phân biệt $x_{1,2} = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}$; Nếu $\\Delta = 0$ thì phương trình có nghiệm kép $x_1 = x_2 = \\frac{-b}{2a}$; Nếu $\\Delta < 0$ thì phương trình vô nghiệm. Khi hệ số $b = 2b'$, ta có thể dùng công thức nghiệm thu gọn với biệt thức $\\Delta' = (b')^2 - ac$, nghiệm là $x = \\frac{-b' \\pm \\sqrt{\\Delta'}}{a}$. Lưu ý học sinh phải đưa phương trình về dạng chuẩn trước khi xác định các hệ số $a, b, c$.",
       "summary": "Công thức nghiệm phương trình bậc hai dựa vào biệt thức $\\Delta = b^2 - 4ac$ hoặc $\\Delta' = (b')^2 - ac$.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "algebra.square_root_transform",
         "algebra.factoring_polynomials",
@@ -1659,7 +1659,7 @@
       "card_type": "worked_example",
       "content": "Giải phương trình bậc hai sau: $2x^2 - 5x + 2 = 0$. Lời giải: Phương trình đã cho có các hệ số $a = 2$, $b = -5$, $c = 2$. Tính biệt thức $\\Delta = b^2 - 4ac = (-5)^2 - 4 \\cdot 2 \\cdot 2 = 25 - 16 = 9$. Vì $\\Delta = 9 > 0$, phương trình có hai nghiệm phân biệt là $x_1 = \\frac{-(-5) + \\sqrt{9}}{2 \\cdot 2} = \\frac{5 + 3}{4} = 2$ và $x_2 = \\frac{-(-5) - \\sqrt{9}}{2 \\cdot 2} = \\frac{5 - 3}{4} = \\frac{1}{2}$. Vậy tập nghiệm của phương trình là $S = \\{2; \\frac{1}{2}\\}$.",
       "summary": "Ví dụ giải phương trình $2x^2 - 5x + 2 = 0$ bằng công thức nghiệm $\\Delta$ ra hai nghiệm phân biệt.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "algebra.square_root_transform",
         "algebra.factoring_polynomials",
@@ -1681,7 +1681,7 @@
       "card_type": "theorem",
       "content": "Định lý Vi-ét thuận: Nếu phương trình bậc hai $ax^2 + bx + c = 0$ ($a \\neq 0$) có hai nghiệm $x_1, x_2$ (khi $\\Delta \\ge 0$), thì tổng và tích các nghiệm thỏa mãn hệ thức $S = x_1 + x_2 = \\frac{-b}{a}$ và $P = x_1 x_2 = \\frac{c}{a}$. Định lý Vi-ét đảo: Nếu hai số thực $u$ và $v$ có tổng $u + v = S$ và tích $u v = P$ với $S^2 - 4P \\ge 0$, thì $u$ và $v$ là hai nghiệm của phương trình bậc hai $X^2 - SX + P = 0$. Định lý này rất hữu ích để nhẩm nghiệm nhanh, tìm hai số biết tổng và tích, hoặc xét dấu các nghiệm của phương trình.",
       "summary": "Định lý Vi-ét liên hệ giữa nghiệm và hệ số của phương trình bậc hai: $x_1 + x_2 = \\frac{-b}{a}$ và $x_1 x_2 = \\frac{c}{a}$.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "algebra.quadratic_formula"
       ],
@@ -1702,7 +1702,7 @@
       "card_type": "worked_example",
       "content": "Tìm hai số biết tổng của chúng bằng $5$ và tích của chúng bằng $6$. Lời giải: Gọi hai số cần tìm là $u$ và $v$. Theo giả thiết ta có hệ điều kiện $u + v = 5$ và $uv = 6$. Theo định lý Vi-ét đảo, $u$ và $v$ là hai nghiệm của phương trình bậc hai ẩn $X$: $X^2 - 5X + 6 = 0$. Ta tính biệt thức $\\Delta = (-5)^2 - 4 \\cdot 1 \\cdot 6 = 25 - 24 = 1 > 0$. Phương trình có hai nghiệm phân biệt là $X_1 = \\frac{5 + 1}{2} = 3$ và $X_2 = \\frac{5 - 1}{2} = 2$. Vậy hai số cần tìm là $3$ và $2$.",
       "summary": "Ví dụ dùng định lý Vi-ét đảo để tìm hai số khi biết tổng bằng 5 và tích bằng 6 là 2 và 3.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "algebra.quadratic_formula"
       ],
@@ -1722,7 +1722,7 @@
       "card_type": "formula",
       "content": "Để giải bài toán thực tế bằng cách lập phương trình bậc hai, học sinh cần thực hiện ba bước: bước một là lập phương trình bằng cách chọn ẩn số thích hợp (đặt điều kiện xác định cho ẩn dương hoặc nguyên dương dựa vào thực tế) và biểu diễn các đại lượng chưa biết theo ẩn; bước hai là giải phương trình bậc hai thu được bằng công thức nghiệm hoặc phân tích thành nhân tử; bước ba là đối chiếu các nghiệm tìm được với điều kiện ban đầu để loại nghiệm ngoại lai và kết luận. Lưu ý học sinh thường hay quên đặt điều kiện cho ẩn hoặc quên đối chiếu nghiệm âm/không thỏa mãn thực tế. Dạng toán phổ biến bao gồm toán chuyển động, toán năng suất công việc, toán hình học và toán tăng giảm phần trăm.",
       "summary": "Các bước giải bài toán thực tế bằng phương trình bậc hai bao gồm lập phương trình, giải phương trình và đối chiếu điều kiện thực tế để chọn nghiệm.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "algebra.quadratic_formula",
         "algebra.vieta_formulas",
@@ -1746,7 +1746,7 @@
       "card_type": "worked_example",
       "content": "Đề bài: Một mảnh vườn hình chữ nhật có diện tích $192 \\text{ m}^2$. Tính chiều dài và chiều rộng của mảnh vườn, biết chiều dài lớn hơn chiều rộng $4 \\text{ m}$. Lời giải: Gọi chiều rộng của mảnh vườn là $x$ (m), điều kiện $x > 0$. Chiều dài của mảnh vườn là $x + 4$ (m). Theo đề bài, diện tích mảnh vườn là $192 \\text{ m}^2$, nên ta có phương trình $x(x + 4) = 192$, tương đương với phương trình bậc hai $x^2 + 4x - 192 = 0$. Giải phương trình này, ta tính được biệt thức $\\Delta = 4^2 - 4 \\cdot 1 \\cdot (-192) = 16 + 768 = 784$, suy ra $\\sqrt{\\Delta} = 28$. Phương trình có hai nghiệm phân biệt $x_1 = \\frac{-4 + 28}{2} = 12$ (thỏa mãn điều kiện) và $x_2 = \\frac{-4 - 28}{2} = -16$ (loại vì âm). Vậy chiều rộng là $12 \\text{ m}$ và chiều dài là $12 + 4 = 16 \\text{ m}$. Kết luận: Chiều rộng mảnh vườn là $12 \\text{ m}$ và chiều dài là $16 \\text{ m}$.",
       "summary": "Ví dụ cụ thể về việc lập và giải phương trình bậc hai $x^2 + 4x - 192 = 0$ để tìm chiều dài và chiều rộng mảnh vườn.",
-      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số y = ax^2 và phương trình bậc hai một ẩn (GDPT 2018)",
+      "curriculum_ref": "Toán 9 - Tập 2 - Chương VI: Hàm số $y = ax^2$ và phương trình bậc hai một ẩn (GDPT 2018)",
       "prerequisites": [
         "algebra.quadratic_formula",
         "algebra.vieta_formulas",
@@ -1877,7 +1877,7 @@
       "grade": 9,
       "domain": "geometry",
       "card_type": "worked_example",
-      "content": "Cho đường tròn $(O; 10\\text{ cm})$ có dây cung $AB$. Khoảng cách từ tâm $O$ đến dây $AB$ bằng $6\\text{ cm}$. Tính độ dài dây cung $AB$. Lời giải: Kẻ $OH \\ vuông góc \\ với \\ AB$ tại $H$. Theo quan hệ giữa đường kính và dây cung, ta có $H$ là trung điểm của $AB$, suy ra $AB = 2AH$. Tam giác $OAH$ vuông tại $H$, áp dụng định lý Pythagore ta có $AH = \\sqrt{OA^2 - OH^2} = \\sqrt{10^2 - 6^2} = \\sqrt{64} = 8\\text{ cm}$. Vậy độ dài dây cung $AB = 2 \\times 8 = 16\\text{ cm}$. Kết luận: Độ dài dây cung $AB$ là $16\\text{ cm}$.",
+      "content": "Cho đường tròn $(O; 10\\text{ cm})$ có dây cung $AB$. Khoảng cách từ tâm $O$ đến dây $AB$ bằng $6\\text{ cm}$. Tính độ dài dây cung $AB$. Lời giải: Kẻ $OH \\perp AB$ tại $H$. Theo quan hệ giữa đường kính và dây cung, ta có $H$ là trung điểm của $AB$, suy ra $AB = 2AH$. Tam giác $OAH$ vuông tại $H$, áp dụng định lý Pythagore ta có $AH = \\sqrt{OA^2 - OH^2} = \\sqrt{10^2 - 6^2} = \\sqrt{64} = 8\\text{ cm}$. Vậy độ dài dây cung $AB = 2 \\times 8 = 16\\text{ cm}$. Kết luận: Độ dài dây cung $AB$ là $16\\text{ cm}$.",
       "summary": "Ví dụ áp dụng định lý Pythagore và quan hệ đường kính - dây cung để tính độ dài dây $AB = 16\\text{ cm}$.",
       "curriculum_ref": "Toán 9 - Tập 1 - Chương V: Đường tròn (GDPT 2018)",
       "prerequisites": [
@@ -1944,7 +1944,7 @@
       "grade": 9,
       "domain": "geometry",
       "card_type": "theorem",
-      "content": "Số đo của góc ở tâm bằng số đo của cung bị chắn. Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn. Hệ quả quan trọng là các góc nội tiếp cùng chắn một cung hoặc chắn các cung bằng nhau thì bằng nhau, và góc nội tiếp chắn nửa đường tròn là góc vuông. Khi làm bài tập, học sinh cần xác định đúng cung bị chắn để tránh nhầm lẫn số đo góc và số đo cung.",
+      "content": "Số đo của góc ở tâm bằng số đo của cung nhỏ bị chắn. Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn. Hệ quả quan trọng là các góc nội tiếp cùng chắn một cung hoặc chắn các cung bằng nhau thì bằng nhau, và góc nội tiếp chắn nửa đường tròn là góc vuông. Ngoài ra, trên đường tròn bán kính $R$, độ dài cung tròn $n^\\circ$ là $l = \\frac{\\pi R n}{180}$ và diện tích hình quạt tròn ứng với cung $n^\\circ$ là $S = \\frac{\\pi R^2 n}{360} = \\frac{l \\cdot R}{2}$.",
       "summary": "Góc ở tâm bằng số đo cung bị chắn, góc nội tiếp bằng nửa số đo cung bị chắn.",
       "curriculum_ref": "Toán 9 - Tập 1 - Chương V: Đường tròn (GDPT 2018)",
       "prerequisites": [
@@ -1963,23 +1963,23 @@
     {
       "chunk_id": "kc_geometry_central_inscribed_angles_02",
       "skill_id": "geometry.central_inscribed_angles",
-      "title": "Ví dụ tính số đo góc sử dụng góc nội tiếp",
+      "title": "Ví dụ tính góc nội tiếp, độ dài cung và diện tích hình quạt tròn",
       "grade": 9,
       "domain": "geometry",
       "card_type": "worked_example",
-      "content": "Cho đường tròn $(O)$ có dây cung $AB$ và $CD$ cắt nhau tại điểm $I$ nằm bên trong đường tròn. Biết số đo cung nhỏ $AC$ bằng $50^\\circ$ và số đo cung nhỏ $BD$ bằng $80^\\circ$. Tính số đo góc $\\widehat{AIC}$. Lời giải: Nối $AD$. Xét góc $\\widehat{AIC}$ là góc có đỉnh bên trong đường tròn, số đo của nó bằng nửa tổng số đo hai cung bị chắn: $\\text{sđ}\\,\\widehat{AIC} = \\frac{\\text{sđ}\\,\\text{cung } AC + \\text{sđ}\\,\\text{cung } BD}{2}$. Thay số vào ta có $\\text{sđ}\\,\\widehat{AIC} = \\frac{50^\\circ + 80^\\circ}{2} = \\frac{130^\\circ}{2} = 65^\\circ$. Kết luận: Số đo góc $\\widehat{AIC}$ bằng $65^\\circ$.",
-      "summary": "Ví dụ tính góc có đỉnh bên trong đường tròn dựa vào số đo các cung bị chắn kết quả bằng $65^\\circ$.",
+      "content": "Cho đường tròn $(O; 6\\text{ cm})$ có hai điểm $A, B$ sao cho góc ở tâm $\\widehat{AOB} = 60^\\circ$, và điểm $C$ nằm trên cung lớn $AB$. Hãy tính số đo góc nội tiếp $\\widehat{ACB}$, độ dài cung nhỏ $AB$ và diện tích hình quạt tròn $OAB$. Lời giải: Vì $\\widehat{AOB} = 60^\\circ$ là góc ở tâm chắn cung nhỏ $AB$ nên số đo cung nhỏ $AB$ bằng $60^\\circ$. Góc nội tiếp $\\widehat{ACB}$ chắn cung nhỏ $AB$ nên $\\widehat{ACB} = \\frac{1}{2} \\cdot 60^\\circ = 30^\\circ$. Độ dài cung nhỏ $AB$ là $l = \\frac{\\pi \\cdot 6 \\cdot 60}{180} = 2\\pi\\text{ cm}$. Diện tích hình quạt tròn $OAB$ là $S = \\frac{\\pi \\cdot 6^2 \\cdot 60}{360} = 6\\pi\\text{ cm}^2$. Kết luận: $\\widehat{ACB} = 30^\\circ$, $l = 2\\pi\\text{ cm}$ và $S = 6\\pi\\text{ cm}^2$.",
+      "summary": "Tính góc nội tiếp $\\widehat{ACB} = 30^\\circ$, độ dài cung $l = 2\\pi\\text{ cm}$ và diện tích hình quạt $S = 6\\pi\\text{ cm}^2$ trên đường tròn bán kính $R = 6\\text{ cm}$.",
       "curriculum_ref": "Toán 9 - Tập 1 - Chương V: Đường tròn (GDPT 2018)",
       "prerequisites": [
         "geometry.circle_chords_symmetry",
         "geometry.triangle_angle_sum"
       ],
       "keywords": [
-        "góc có đỉnh bên trong đường tròn",
-        "tính số đo góc",
-        "số đo cung nhỏ",
         "ví dụ góc nội tiếp",
-        "hình học 9"
+        "góc ở tâm",
+        "độ dài cung tròn",
+        "diện tích hình quạt tròn",
+        "số đo cung nhỏ"
       ]
     },
     {
