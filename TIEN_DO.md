@@ -13,7 +13,7 @@ Tệp này ghi lại chi tiết những gì đã hoàn thành, các quyết đ�
   - `Literature_Review_DT-08_24001714.pdf`: **Hoàn thành 100%** (đã biên dịch không lỗi trên Overleaf, đủ 28/28 trích dẫn)
   - `ref.bib`: **Hoàn thành 100%** (28/28 DOI/arXiv kiểm chứng sống 100% qua CrossRef/arXiv)
   - `Technical_Report_DT-08_24001714.pdf`: Đang chuẩn bị (15% — Chương 2 có sẵn từ Chặng 1, đã có hình nhánh đồ thị `deliverables/figures/kg_subgraph.pdf`)
-  - `code_DT-08_24001714.zip`: Đang triển khai (55% — đã xong PRISMA scripts, `src/schemas.py`, `data/knowledge_cards.json`, `src/kg_builder.py`, `data/vn_math_kg.graphml`, 18/18 pytest)
+  - `code_DT-08_24001714.zip`: Đang triển khai (55% — đã xong PRISMA scripts, `src/schemas.py`, `data/knowledge_cards.json`, `src/kg_builder.py`, `data/vn_math_kg.graphml`, 26/26 pytest sau phản biện chéo)
   - `Slides_DT-08_24001714.pdf`: Chưa bắt đầu (0%)
 
 ---
@@ -83,7 +83,11 @@ Tệp này ghi lại chi tiết những gì đã hoàn thành, các quyết đ�
 #### 1. Những việc đã hoàn thành
 - **Commit 1 (`d3734f8`):** Tạo `src/schemas.py` định nghĩa toàn bộ Pydantic Contracts (`KnowledgeCard`, `KnowledgeCardDataset`, `CurriculumRAGInput`, `RetrievedChunk`, `PrerequisiteConcept`, `CurriculumRAGOutput`, `AgentState`), bổ sung `pytest.ini` (`pythonpath = .`) và `tests/test_schemas.py` (**10/10 unit-test vượt qua**).
 - **Commit 2 (`76c0324`):** Tạo `scripts/generate_cards.py` với khung chương trình 56 kỹ năng Toán THCS (GDPT 2018: 16 nền tảng Lớp 6–7 + 20 trọng tâm Lớp 8 + 20 trọng tâm Lớp 9), gọi Gemini API (`gemini-3.5-flash-lite`) Structured Output theo 16 batch có checkpoint/cache tại `.cache/knowledge_cards/` và retry backoff tự động. Xuất và hậu kiểm sạch **`data/knowledge_cards.json`** gồm **96 Thẻ Tri thức Nguyên tử** (`definition`: 12, `formula`: 19, `identity`: 3, `theorem`: 22, `worked_example`: 40; Lớp 6: 4, Lớp 7: 12, Lớp 8: 40, Lớp 9: 40).
-- **Commit 3 (`4347b17`):** Tạo `src/kg_builder.py` → xuất **`data/vn_math_kg.graphml`** (**56 nút kỹ năng, 91 cạnh `PREREQUISITE_OF`, DAG 100% không chu trình, mật độ 0.0295, chuỗi tiên quyết sâu nhất 15 nút**) kèm hàm duyệt BFS tiên quyết 1–2 bước (`get_prerequisites_within_hops`). Tạo `tests/test_kg.py` (tổng **18/18 pytest vượt qua**) và `scripts/plot_kg_subgraph.py` xuất hình minh họa nhánh Đại số (`deliverables/figures/kg_subgraph.pdf` & `.png`).
+- **Commit 3 (`4347b17`):** Tạo `src/kg_builder.py` → xuất **`data/vn_math_kg.graphml`** và `scripts/plot_kg_subgraph.py` xuất hình minh họa nhánh Đại số (`deliverables/figures/kg_subgraph.pdf` & `.png`).
+- **Đợt rà soát phản biện chéo bằng 2 subagent (3 commit vá lỗi Cao → Trung bình):**
+  - `0245a01` (`fix(schemas)`): thêm `extra="forbid"`, `allow_inf_nan=False`, kiểm khớp `domain` vs `skill_id`, bộ quét LaTeX tuyến tính, LangGraph reducer `Annotated[list[str], operator.add]` cho `AgentState.trace` + mở rộng `tests/test_schemas.py`.
+  - `0af6858` (`fix(data)`): vá 7 lỗi Toán/LaTeX/GDPT 2018 mức Cao (`kc_algebra_rational_operations_01`, `kc_algebra_identities_cubes_01`, `kc_algebra_square_root_transform_01`, `kc_geometry_right_triangle_similarity_01`, `kc_geometry_central_inscribed_angles_02`, `kc_geometry_circle_chords_symmetry_02`, `kc_algebra_square_root_rules_01`) cùng các lỗi ĐKXĐ/từ khóa tiếng Anh mức Trung bình; bổ sung hậu kiểm tiếng Việt trần trong `$...$` và tạo `tests/test_cards_quality.py`.
+  - `625d373` (`fix(kg)`): thêm `max_results` và `get_skill_chunk_ids`, chuẩn hóa thứ tự Lớp 6 và nối nút nền tảng Lớp 7 (`56 nút, 92 cạnh PREREQUISITE_OF, mật độ 0.0299, 0 nút ngõ cụt`), sửa nút Lớp 8 cô lập trên hình `kg_subgraph`, mở rộng `tests/test_kg.py` → **26/26 pytest vượt qua**.
 
 #### 2. Những điều đã học & kinh nghiệm rút ra
 - **Tách biệt cấu trúc đồ thị và sinh nội dung:** Khóa cứng khung `skill_id`, `grade`, `domain`, `prerequisites` trong blueprint rồi giao Gemini Structured Output sinh nội dung tiếng Việt & ví dụ mẫu giúp đảm bảo 100% toàn vẹn tham chiếu, 0 chu trình và đúng logic sư phạm ngay từ lần chạy đầu.

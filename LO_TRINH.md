@@ -47,14 +47,14 @@
 
 - [x] **Bước 2.1 — Chốt Schema giao ước trung gian (Pydantic):**
   - Định nghĩa đầy đủ schema trong `src/schemas.py` (`KnowledgeCard`, `KnowledgeCardDataset`, `CurriculumRAGInput`, `RetrievedChunk`, `PrerequisiteConcept`, `CurriculumRAGOutput`, `AgentState`) tuân thủ **Điều khoản I & II** của Hiến pháp Hệ thống và đặc tả `docs/Task.pdf`.
-  - Xác thực tự động bằng `tests/test_schemas.py` (10/10 unit-test vượt qua).
+  - Xác thực tự động bằng `tests/test_schemas.py` (13/13 unit-test vượt qua, gồm `extra="forbid"`, `allow_inf_nan=False`, kiểm khớp `domain` với `skill_id` và LangGraph reducer `Annotated[list[str], operator.add]`).
 - [x] **Bước 2.2 — Khởi tạo `data/knowledge_cards.json`:**
   - Xây dựng `scripts/generate_cards.py` theo khung 56 kỹ năng Toán THCS (GDPT 2018: 16 nền tảng Lớp 6–7 + 20 trọng tâm Lớp 8 + 20 trọng tâm Lớp 9), gọi Gemini `gemini-3.5-flash-lite` Structured Output có checkpoint/cache từng batch tại `.cache/knowledge_cards/` và retry backoff tự động.
-  - Xuất **96 Thẻ Tri thức Nguyên tử** (40 `worked_example`, 22 `theorem`, 19 `formula`, 12 `definition`, 3 `identity`; Lớp 6: 4, Lớp 7: 12, Lớp 8: 40, Lớp 9: 40), hậu kiểm 100% Pydantic, cân bằng LaTeX `$...$` và làm sạch 0 backtick thừa.
+  - Xuất **96 Thẻ Tri thức Nguyên tử** (40 `worked_example`, 22 `theorem`, 19 `formula`, 12 `definition`, 3 `identity`; Lớp 6: 4, Lớp 7: 12, Lớp 8: 40, Lớp 9: 40), đã qua phản biện chéo bằng subagent & vá toàn bộ lỗi Toán/LaTeX/GDPT 2018/từ khóa tiếng Anh, kiểm chứng bởi `tests/test_cards_quality.py`.
 - [x] **Bước 2.3 — Xây dựng Đồ thị Tiên quyết `data/vn_math_kg.graphml`:**
-  - Cài đặt `src/kg_builder.py` dựng đồ thị có hướng NetworkX DAG (`56 nút`, `91 cạnh PREREQUISITE_OF`, mật độ `0.0295`, chuỗi tiên quyết sâu nhất `15 nút`) kèm hàm duyệt BFS tiên quyết 1–2 bước (`get_prerequisites_within_hops`).
-  - Kiểm chứng tự động qua `tests/test_kg.py` (8/8 test vượt qua, tổng **18/18 pytest**): không chu trình, không self-loop, đúng thứ tự sư phạm (`grade(u) <= grade(v)`), 100% kỹ năng Lớp 9 truy vết được về nền tảng Lớp 6–7.
-  - Xuất hình minh họa nhánh đồ thị Đại số (`scripts/plot_kg_subgraph.py` → `deliverables/figures/kg_subgraph.pdf` & `.png`) sẵn sàng cho Báo cáo 6 chương & Slide Beamer.
+  - Cài đặt `src/kg_builder.py` dựng đồ thị có hướng NetworkX DAG (`56 nút`, `92 cạnh PREREQUISITE_OF`, mật độ `0.0299`, chuỗi tiên quyết sâu nhất `15 nút`, 0 nút nền tảng ngõ cụt) kèm hàm duyệt BFS tiên quyết 1–2 bước (`get_prerequisites_within_hops` hỗ trợ `max_results`) và `get_skill_chunk_ids`.
+  - Kiểm chứng tự động qua `tests/test_kg.py` (9/9 test vượt qua, tổng **26/26 pytest**): không chu trình, không self-loop, đúng thứ tự sư phạm (`grade(u) <= grade(v)`), round-trip GraphML, 100% kỹ năng Lớp 9 truy vết được về nền tảng Lớp 6–7.
+  - Xuất hình minh họa nhánh đồ thị Đại số liền mạch không nút cô lập (`scripts/plot_kg_subgraph.py` → `deliverables/figures/kg_subgraph.pdf` & `.png`) sẵn sàng cho Báo cáo 6 chương & Slide Beamer.
 
 ---
 
