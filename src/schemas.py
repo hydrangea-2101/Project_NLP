@@ -8,8 +8,9 @@ Tuân thủ:
 
 from __future__ import annotations
 
+import operator
 import re
-from typing import Any, Literal, TypedDict
+from typing import Annotated, Any, Literal, TypedDict
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -23,13 +24,41 @@ TutorAction = Literal["remediate_step", "attempt_switch", "concept_lookup", "con
 
 
 def _has_balanced_latex_dollars(text: str) -> bool:
-    """Kiểm tra cặp dấu `$` (inline math) cân bằng, bỏ qua `\\$` đã escape."""
-    cleaned = text.replace(r"\$", "")
-    # Tạm thay $$ thành token riêng để kiểm tra cả display math và inline math
-    if cleaned.count("$$") % 2 != 0:
-        return False
-    without_display = cleaned.replace("$$", "")
-    return without_display.count("$") % 2 == 0
+    """Quét tuyến tính kiểm tra cặp `$ ... $` và `$$ ... $$` cân bằng, xử lý đúng `\\$` và `\\\\$`."""
+    state: Literal["none", "inline", "display"] = "none"
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "\\":
+            # Bỏ qua ký tự kế tiếp đã được escape (kể cả `\$` và `\\`)
+            i += 2
+            continue
+        if ch == "$":
+            is_double = i + 1 < n and text[i + 1] == "$"
+            if is_double:
+                # Từ chối `$$$` liên tiếp
+                if i + 2 < n and text[i + 2] == "$":
+                    return False
+                if state == "none":
+                    state = "display"
+                elif state == "display":
+                    state = "none"
+                else:
+                    return False
+                i += 2
+                continue
+            else:
+                if state == "none":
+                    state = "inline"
+                elif state == "inline":
+                    state = "none"
+                else:
+                    return False
+                i += 1
+                continue
+        i += 1
+    return state == "none"
 
 
 # ---------------------------------------------------------------------------
@@ -128,18 +157,23 @@ class KnowledgeCard(BaseModel):
                 normalized.append(item)
         return normalized
 
-    @field_validator("content", "summary")
+    @field_validator("title", "content", "summary")
     @classmethod
     def validate_latex_delimiters(cls, value: str) -> str:
         if not _has_balanced_latex_dollars(value):
-            raise ValueError("Công thức LaTeX có dấu `$` không cân bằng.")
+            raise ValueError("Công thức LaTeX có dấu `$` không cân bằng hoặc lồng sai.")
         return value
 
     @model_validator(mode="after")
-    def validate_no_self_prerequisite(self) -> KnowledgeCard:
+    def validate_card_consistency(self) -> KnowledgeCard:
         if self.skill_id in self.prerequisites:
             raise ValueError(
                 f"Thẻ '{self.chunk_id}' không được tự khai báo chính '{self.skill_id}' là tiên quyết."
+            )
+        prefix = self.skill_id.split(".", maxsplit=1)[0]
+        if prefix != self.domain:
+            raise ValueError(
+                f"Tiền tố skill_id '{prefix}' không khớp với domain '{self.domain}'."
             )
         return self
 
@@ -154,6 +188,22 @@ class KnowledgeCardDataset(BaseModel):
     generated_by: str = Field(default="gemini-3.5-flash-lite")
     cards: list[KnowledgeCard] = Field(default_factory=list)
 
+    @model_validator(mode="after")
+    def validate_dataset_integrity(self) -> KnowledgeCardDataset:
+        seen_chunks: set[str] = set()
+        skill_meta: dict[str, tuple[int, DomainType]] = {}
+        for card in self.cards:
+            if card.chunk_id in seen_chunks:
+                raise ValueError(f"Trùng lặp chunk_id '{card.chunk_id}' trong bộ dữ liệu.")
+            seen_chunks.add(card.chunk_id)
+            meta = (card.grade, card.domain)
+            if card.skill_id in skill_meta and skill_meta[card.skill_id] != meta:
+                raise ValueError(
+                    f"Kỹ năng '{card.skill_id}' có khối lớp/lĩnh vực không nhất quán giữa các thẻ."
+                )
+            skill_meta[card.skill_id] = meta
+        return self
+
 
 # ---------------------------------------------------------------------------
 # 2. Input / Output Contract cho Tool `curriculum_rag_retriever` (Task.pdf)
@@ -163,7 +213,7 @@ class KnowledgeCardDataset(BaseModel):
 class CurriculumRAGInput(BaseModel):
     """Input Contract bắt buộc của Tool `curriculum_rag_retriever`."""
 
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     query: str = Field(..., min_length=1, description="Câu truy vấn hoặc lỗi của học sinh.")
     skill_id: str = Field(
@@ -184,23 +234,29 @@ class CurriculumRAGInput(BaseModel):
 class RetrievedChunk(BaseModel):
     """Một đoạn tri thức được truy xuất trong `CurriculumRAGOutput`."""
 
-    chunk_id: str
-    title: str
-    content: str
-    curriculum_ref: str
-    relevance_score: float = Field(..., ge=0.0)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    chunk_id: str = Field(..., min_length=1)
+    title: str = Field(..., min_length=1)
+    content: str = Field(..., min_length=1)
+    curriculum_ref: str = Field(..., min_length=1)
+    relevance_score: float = Field(..., ge=0.0, allow_inf_nan=False)
 
 
 class PrerequisiteConcept(BaseModel):
     """Một khái niệm tiên quyết được suy diễn từ đồ thị `vn_math_kg.graphml`."""
 
-    skill_id: str
-    title: str
-    summary: str
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    skill_id: str = Field(..., min_length=1)
+    title: str = Field(..., min_length=1)
+    summary: str = Field(..., min_length=1)
 
 
 class CurriculumRAGOutput(BaseModel):
     """Output Contract bắt buộc của Tool `curriculum_rag_retriever`."""
+
+    model_config = ConfigDict(extra="forbid")
 
     retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
     prerequisite_concepts: list[PrerequisiteConcept] = Field(default_factory=list)
@@ -223,4 +279,4 @@ class AgentState(TypedDict, total=False):
     rag_input: dict[str, Any] | None
     rag_output: dict[str, Any] | None
     tutor_response: str
-    trace: list[str]
+    trace: Annotated[list[str], operator.add]
